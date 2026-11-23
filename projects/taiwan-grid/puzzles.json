@@ -592,6 +592,13 @@
 
   { "id": 102,  "date": "2026-11-23",
   "rows": ["occupation:主持人", "birth_city:台北市", "occupation:歌手"],
-  "columns": ["birth_decade:1970年代", "birth_decade:1980年代", "award:金鐘獎"] }
+  "columns": ["birth_decade:1970年代", "birth_decade:1980年代", "award:金鐘獎"] },
 
+  { "id": 103,  "date": "2026-11-24",
+  "rows": ["occupation:作家", "occupation:導演", "occupation:主持人"],
+  "columns": ["birth_city:台北市", "birth_decade:1960年代", "award:金鐘獎"] },
+
+  { "id": 104,  "date": "2026-11-25",
+  "rows": ["occupation:運動員", "occupation:政治人物", "occupation:主持人"],
+  "columns": ["birth_city:台南市", "birth_decade:1970年代", "tags:離過婚"] }
 ]
