@@ -616,6 +616,14 @@
 
   { "id": 108, "date": "2026-11-29",
   "rows": ["occupation:YouTuber", "award:走鐘獎", "occupation:運動員"],
-  "columns": ["birth_decade:1990年代", "birth_city:台北市", "gender:女性"] }
+  "columns": ["birth_decade:1990年代", "birth_city:台北市", "gender:女性"] },
+
+  { "id": 109, "date": "2026-11-30",
+  "rows": ["occupation:政治人物", "education:國立政治大學", "occupation:作家"],
+  "columns": ["birth_decade:1980年代", "birth_city:台北市", "gender:女性"] },
+
+  { "id": 110, "date": "2026-12-01",
+  "rows": ["occupation:歌手", "occupation:藝人", "birth_decade:1980年代"],
+  "columns": ["tags:選秀出身", "birth_city:台中市", "birth_city:新北市"] }
 
 ]

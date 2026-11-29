@@ -2916,7 +2916,7 @@
     "properties": {
       "gender": ["女性"],
       "birth_city": ["台北市"],
-      "occupation": ["政治人物","立法委員"],
+      "occupation": ["政治人物","立法委員","工程師"],
       "education": ["國立臺灣大學"],
       "award": [],
       "birth_decade": ["1980年代"],
@@ -13132,6 +13132,70 @@
       "birth_decade": ["1970年代"],
       "birthday": "1971/12/18",
       "tags": ["結過婚"]
+    }
+  },
+  {
+    "id": "tw-823",
+    "name": "平路",
+    "wikidata": "",
+    "aka": [],
+    "properties": {
+      "gender": ["女性"],
+      "birth_city": ["高雄市"],
+      "occupation": ["作家"],
+      "education": ["國立臺灣大學"],
+      "award": [],
+      "birth_decade": ["1950年代"],
+      "birthday": "1953/6/17",
+      "tags": []
+    }
+  },
+  {
+    "id": "tw-824",
+    "name": "鄧惠文",
+    "wikidata": "",
+    "aka": [],
+    "properties": {
+      "gender": ["女性"],
+      "birth_city": ["台北市"],
+      "occupation": ["醫師","作家","主持人","政治人物"],
+      "education": ["臺北醫學大學"],
+      "award": [],
+      "birth_decade": ["1970年代"],
+      "birthday": "1971/8/12",
+      "tags": ["結過婚"]
+    }
+  },
+  {
+    "id": "tw-825",
+    "name": "成英姝",
+    "wikidata": "",
+    "aka": [],
+    "properties": {
+      "gender": ["女性"],
+      "birth_city": ["台北市"],
+      "occupation": ["作家","主持人","工程師"],
+      "education": ["國立清華大學"],
+      "award": [],
+      "birth_decade": ["1960年代"],
+      "birthday": "1968/11/16",
+      "tags": []
+    }
+  },
+  {
+    "id": "tw-826",
+    "name": "廖苡任",
+    "wikidata": "",
+    "aka": [],
+    "properties": {
+      "gender": ["女性"],
+      "birth_city": ["新北市"],
+      "occupation": ["排球選手","運動員"],
+      "education": ["國立臺灣師範大學"],
+      "award": [],
+      "birth_decade": ["1990年代"],
+      "birthday": "1997/6/8",
+      "tags": []
     }
   }
 ]
