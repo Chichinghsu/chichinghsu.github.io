@@ -9237,7 +9237,7 @@
     "aka": [],
     "properties": {
       "gender": ["女性"],
-      "birth_city": ["台北市"],
+      "birth_city": ["高雄市"],
       "occupation": ["政治人物","立法委員","議員"],
       "education": ["國立臺灣大學"],
       "award": [],
@@ -13196,6 +13196,118 @@
       "birth_decade": ["1990年代"],
       "birthday": "1997/6/8",
       "tags": []
+    }
+  },
+  {
+    "id": "tw-827",
+    "name": "彭婉如",
+    "wikidata": "",
+    "aka": [],
+    "properties": {
+      "gender": ["女性"],
+      "birth_city": ["新竹市"],
+      "occupation": ["政治人物","老師"],
+      "education": ["國立臺灣師範大學"],
+      "award": [],
+      "birth_decade": ["1940年代"],
+      "birthday": "1949/7/13",
+      "tags": ["已故","結過婚"]
+    }
+  },
+  {
+    "id": "tw-828",
+    "name": "馬郁雯",
+    "wikidata": "",
+    "aka": [],
+    "properties": {
+      "gender": ["女性"],
+      "birth_city": ["新竹市"],
+      "occupation": ["記者","議員"],
+      "education": ["長榮大學"],
+      "award": [],
+      "birth_decade": ["1990年代"],
+      "birthday": "1991/10/2",
+      "tags": ["結過婚"]
+    }
+  },
+  {
+    "id": "tw-829",
+    "name": "吳音寧",
+    "wikidata": "",
+    "aka": [],
+    "properties": {
+      "gender": ["女性"],
+      "birth_city": ["彰化縣"],
+      "occupation": ["作家","政治人物"],
+      "education": ["東吳大學"],
+      "award": [],
+      "birth_decade": ["1970年代"],
+      "birthday": "1972/6/27",
+      "tags": []
+    }
+  },
+  {
+    "id": "tw-830",
+    "name": "吳晟",
+    "wikidata": "",
+    "aka": [],
+    "properties": {
+      "gender": ["男性"],
+      "birth_city": ["彰化縣"],
+      "occupation": ["作家","老師"],
+      "education": [],
+      "award": [],
+      "birth_decade": ["1940年代"],
+      "birthday": "1944/9/8",
+      "tags": []
+    }
+  },
+  {
+    "id": "tw-831",
+    "name": "朱天文",
+    "wikidata": "",
+    "aka": [],
+    "properties": {
+      "gender": ["女性"],
+      "birth_city": ["高雄市"],
+      "occupation": ["作家"],
+      "education": ["淡江大學"],
+      "award": [],
+      "birth_decade": ["1950年代"],
+      "birthday": "1956/8/24",
+      "tags": []
+    }
+  },
+  {
+    "id": "tw-832",
+    "name": "龍應台",
+    "wikidata": "",
+    "aka": [],
+    "properties": {
+      "gender": ["女性"],
+      "birth_city": ["高雄市"],
+      "occupation": ["作家","教授","政治人物"],
+      "education": ["國立成功大學"],
+      "award": [],
+      "birth_decade": ["1950年代"],
+      "birthday": "1952/2/13",
+      "tags": ["離過婚","結過婚","當過文化部部長"]
+    }
+  },
+  {
+    "id": "tw-833",
+    "name": "陳芳明",
+    "wikidata": "",
+    "aka": [],
+    "properties": {
+      "gender": ["男性"],
+      "birth_city": ["高雄市"],
+      "occupation": ["作家","教授"],
+      "education": ["輔仁大學"],
+      "award": [],
+      "birth_decade": ["1940年代"],
+      "birthday": "1947/6/10",
+      "tags": ["結過婚"]
     }
   }
 ]

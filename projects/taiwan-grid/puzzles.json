@@ -624,6 +624,10 @@
 
   { "id": 110, "date": "2026-12-01",
   "rows": ["occupation:歌手", "occupation:藝人", "birth_decade:1980年代"],
-  "columns": ["tags:選秀出身", "birth_city:台中市", "birth_city:新北市"] }
+  "columns": ["tags:選秀出身", "birth_city:台中市", "birth_city:新北市"] },
+
+  { "id": 111, "date": "2026-12-02",
+  "rows": ["occupation:作家", "occupation:藝人", "occupation:政治人物"],
+  "columns": ["birth_city:彰化縣", "birth_city:台南市", "birth_city:高雄市"] }
 
 ]
