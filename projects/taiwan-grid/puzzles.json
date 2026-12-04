@@ -628,6 +628,21 @@
 
   { "id": 111, "date": "2026-12-02",
   "rows": ["occupation:作家", "occupation:藝人", "occupation:政治人物"],
-  "columns": ["birth_city:彰化縣", "birth_city:台南市", "birth_city:高雄市"] }
+  "columns": ["birth_city:彰化縣", "birth_city:台南市", "birth_city:高雄市"] },
 
+  { "id": 112, "date": "2026-12-03",
+  "rows": ["occupation:歌手", "occupation:立法委員", "occupation:政治人物"],
+  "columns": ["gender:女性", "birth_decade:1980年代", "birth_city:基隆市"] },
+
+  { "id": 113, "date": "2026-12-04",
+  "rows": ["occupation:政治人物", "occupation:藝人", "tags:原住民"],
+  "columns": ["birth_city:新竹", "birth_city:台中市", "birth_decade:1990年代"] },
+
+  { "id": 114, "date": "2026-12-05",
+  "rows": ["occupation:YouTuber", "occupation:主持人", "occupation:運動員"],
+  "columns": ["birth_city:台中市", "birth_city:台南市", "birth_decade:1970年代"] },
+
+  { "id": 115, "date": "2026-12-06",
+  "rows": ["occupation:歌手", "occupation:政治人物", "tags:原住民"],
+  "columns": ["birth_decade:1980年代", "birth_city:台北市", "birth_city:新竹"] }
 ]
