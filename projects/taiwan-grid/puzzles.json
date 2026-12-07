@@ -652,5 +652,17 @@
 
   { "id": 117, "date": "2026-12-08",
   "rows": ["occupation:演員", "birth_decade:1970年代", "birth_decade:1980年代"],
-  "columns": ["award:金曲獎", "award:金鐘獎", "birth_city:台南市"] }
+  "columns": ["award:金曲獎", "award:金鐘獎", "birth_city:台南市"] },
+
+  { "id": 118, "date": "2026-12-09",
+  "rows": ["special:1990後出生", "occupation:歌手", "occupation:演員"],
+  "columns": ["birth_city:台中市", "birth_city:新北市", "award:金馬獎"] },
+
+  { "id": 119, "date": "2026-12-10",
+  "rows": ["occupation:演員", "occupation:運動員", "occupation:主持人"],
+  "columns": ["tags:原住民", "birth_city:高雄市", "birth_city:桃園市"] },
+
+  { "id": 120, "date": "2026-12-11",
+  "rows": ["occupation:政治人物", "birth_decade:1970年代", "birth_decade:1980年代"],
+  "columns": ["birth_city:屏東縣", "birth_city:高雄市", "birth_city:桃園市"] }
 ]
