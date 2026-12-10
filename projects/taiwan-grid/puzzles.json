@@ -664,5 +664,9 @@
 
   { "id": 120, "date": "2026-12-11",
   "rows": ["occupation:政治人物", "birth_decade:1970年代", "birth_decade:1980年代"],
-  "columns": ["birth_city:屏東縣", "birth_city:高雄市", "birth_city:桃園市"] }
+  "columns": ["birth_city:屏東縣", "birth_city:高雄市", "birth_city:桃園市"] },
+
+  { "id": 121, "date": "2026-12-12",
+  "rows": ["occupation:歌手", "occupation:主持人", "occupation:演員"],
+  "columns": ["award:金馬獎", "birth_city:高雄市", "birth_city:台中市"] }
 ]
