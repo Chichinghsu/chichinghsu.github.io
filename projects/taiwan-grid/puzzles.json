@@ -680,5 +680,13 @@
 
   { "id": 124, "date": "2026-12-15",
   "rows": ["occupation:藝人", "occupation:主持人", "occupation:演員"],
-  "columns": ["birth_city:桃園市", "award:金鐘獎", "birth_decade:1990年代"] }
+  "columns": ["birth_city:桃園市", "award:金鐘獎", "birth_decade:1990年代"] },
+ 
+  { "id": 125, "date": "2026-12-16",
+  "rows": ["occupation:歌手", "occupation:主持人", "occupation:政治人物"],
+  "columns": ["birth_city:彰化縣", "birth_decade:1960年代", "tags:離過婚"] },
+
+  { "id": 126, "date": "2026-12-17",
+  "rows": ["occupation:YouTuber", "award:金鐘獎", "occupation:演員"],
+  "columns": ["birth_decade:1990年代", "birth_city:新北市", "birth_city:桃園市"] }
 ]
