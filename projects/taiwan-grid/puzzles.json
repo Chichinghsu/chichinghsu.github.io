@@ -704,5 +704,9 @@
 
   { "id": 130, "date": "2026-12-21",
     "rows": ["occupation:歌手", "occupation:演員", "birth_decade:1980年代"],
-    "columns": ["birth_city:嘉義", "birth_city:台南市", "award:金鐘獎"] }
+    "columns": ["birth_city:嘉義", "birth_city:台南市", "award:金鐘獎"] },
+
+  { "id": 131, "date": "2026-12-22",
+  "rows": ["occupation:歌手", "occupation:主持人", "birth_city:台北市"],
+  "columns": ["tags:選秀出身", "award:金曲獎", "birth_decade:1970年代"] }
 ]
