@@ -708,5 +708,13 @@
 
   { "id": 131, "date": "2026-12-22",
   "rows": ["occupation:歌手", "occupation:主持人", "birth_city:台北市"],
-  "columns": ["tags:選秀出身", "award:金曲獎", "birth_decade:1970年代"] }
+  "columns": ["tags:選秀出身", "award:金曲獎", "birth_decade:1970年代"] },
+
+  { "id": 132,  "date": "2026-12-23",
+  "rows": ["tags:當過市長", "birth_decade:1980年代", "tags:離過婚"],
+  "columns": ["birth_city:台北市", "occupation:立法委員", "birth_city:台南市"] },
+
+  { "id": 133,  "date": "2026-12-24",
+  "rows": ["birth_decade:1990年代", "birth_city:台北市", "occupation:運動員"],
+  "columns": ["tags:奧運獎牌", "tags:原住民", "gender:女性"] }
 ]
