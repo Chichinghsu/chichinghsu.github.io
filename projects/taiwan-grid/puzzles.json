@@ -716,5 +716,13 @@
 
   { "id": 133,  "date": "2026-12-24",
   "rows": ["birth_decade:1990年代", "birth_city:台北市", "occupation:運動員"],
-  "columns": ["tags:奧運獎牌", "tags:原住民", "gender:女性"] }
+  "columns": ["tags:奧運獎牌", "tags:原住民", "gender:女性"] },
+
+  { "id": 134, "date": "2026-12-25",
+    "rows": ["education:國立臺灣大學", "occupation:政治人物", "occupation:立法委員"],
+    "columns": ["birth_city:新北市", "birth_decade:1970年代", "tags:當過行政院院長"] },
+
+  { "id": 135, "date": "2026-12-26",
+    "rows": ["occupation:醫師", "occupation:導演", "occupation:作家"],
+    "columns": ["birth_decade:1960年代", "tags:離過婚", "birth_city:台南市"] }
 ]
