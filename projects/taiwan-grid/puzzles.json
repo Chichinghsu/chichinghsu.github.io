@@ -724,5 +724,13 @@
 
   { "id": 135, "date": "2026-12-26",
     "rows": ["occupation:醫師", "occupation:導演", "occupation:作家"],
-    "columns": ["birth_decade:1960年代", "tags:離過婚", "birth_city:台南市"] }
+    "columns": ["birth_decade:1960年代", "tags:離過婚", "birth_city:台南市"] },
+
+  { "id": 136, "date": "2026-12-27",
+  "rows": ["occupation:歌手", "occupation:主持人", "award:金鐘獎"],
+  "columns": ["birth_decade:1980年代", "award:金馬獎", "birth_city:高雄市"] },
+
+  { "id": 137, "date": "2026-12-28",
+  "rows": ["occupation:歌手", "birth_city:台中市", "award:金鐘獎"],
+  "columns": ["birth_decade:1970年代", "birth_decade:1980年代", "award:金曲獎"] }
 ]
