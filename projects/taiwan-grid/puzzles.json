@@ -732,5 +732,13 @@
 
   { "id": 137, "date": "2026-12-28",
   "rows": ["occupation:歌手", "birth_city:台中市", "award:金鐘獎"],
-  "columns": ["birth_decade:1970年代", "birth_decade:1980年代", "award:金曲獎"] }
+  "columns": ["birth_decade:1970年代", "birth_decade:1980年代", "award:金曲獎"] },
+
+  { "id": 138, "date": "2026-12-29",
+  "rows": ["occupation:歌手", "award:金曲獎", "occupation:主持人"],
+  "columns": ["birth_city:新北市", "birth_decade:1950年代", "award:金鐘獎"] },
+
+  { "id": 139, "date": "2026-12-30",
+  "rows": ["occupation:YouTuber", "birth_city:台中市", "birth_city:台南市"],
+  "columns": ["tags:結過婚", "birth_decade:1980年代", "birth_decade:1990年代"] }
 ]
