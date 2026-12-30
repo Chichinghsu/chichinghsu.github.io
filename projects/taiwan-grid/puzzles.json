@@ -740,5 +740,9 @@
 
   { "id": 139, "date": "2026-12-30",
   "rows": ["occupation:YouTuber", "birth_city:台中市", "birth_city:台南市"],
-  "columns": ["tags:結過婚", "birth_decade:1980年代", "birth_decade:1990年代"] }
+  "columns": ["tags:結過婚", "birth_decade:1980年代", "birth_decade:1990年代"] },
+
+  { "id": 140, "date": "2026-12-31",
+  "rows": ["occupation:主持人", "occupation:演員", "special:1979前出生"],
+  "columns": ["tags:選秀出身", "birth_city:屏東縣", "birth_city:基隆市"] }
 ]
