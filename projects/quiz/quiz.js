@@ -19,6 +19,7 @@ export const GAMES = [
   { id:'freeway3', path:'/projects/freeway3/',    short:'國道三號',   title:'國道三號',     accent:'#00703C' },
   { id:'taiwan-grid',   path:'/projects/taiwan-grid/',       short:'台灣九宮格',       title:'台灣九宮格',         accent:'#0f766e' },
   { id:'taipei-cities', path:'/projects/taipei-cities/',     short:'全台區',   title:'全台行政區',     accent:'#7c3aed' },
+  { id:'japan-prefectures', path:'/projects/japan-prefectures/', short:'日本都道府縣', title:'日本都道府縣挑戰', accent:'#BC002D' },
   { id:'north-vs-south', path:'/projects/north-vs-south/',     short:'戰南北',   title:'戰南北',     accent:'#7c3aed' },
   { id:'who-is-older', path:'/projects/who-is-older/',    short:'博愛座',   title:'博愛座',     accent:'#0f766e' },
   { id:'draw-taiwan', path:'/projects/draw-taiwan/',     short:'畫台灣',   title:'畫台灣',     accent:'#ea580c' },
