@@ -744,5 +744,9 @@
 
   { "id": 140, "date": "2026-12-31",
   "rows": ["occupation:主持人", "occupation:演員", "special:1979前出生"],
-  "columns": ["tags:選秀出身", "birth_city:屏東縣", "birth_city:基隆市"] }
+  "columns": ["tags:選秀出身", "birth_city:屏東縣", "birth_city:基隆市"] },
+
+  { "id": 141, "date": "2027-01-01",
+  "rows": ["occupation:政治人物", "education:國立臺灣大學", "occupation:立法委員"],
+  "columns": ["tags:離過婚", "tags:當過市長", "birth_city:台北市"] }
 ]
