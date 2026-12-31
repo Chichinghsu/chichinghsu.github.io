@@ -319,7 +319,7 @@ function buildLayout(cfg, label, hard) {
     <div class="rp-count" id="rpCount"></div>
     <div class="rp-bar"><i id="rpBar" style="width:0%"></i></div>
     <div class="rp-lines" id="rpLines"></div>
-    <div class="rp-share"><span class="rp-tag">${cfg.hashtag} ${label}</span></div>
+    <div class="rp-share"><span class="rp-tag">${cfg.hashtag} | ${cfg.brand}</span></div>
     <a class="rp-more" id="rpMore" href="#">看更多挑戰 →</a>
     <div class="rp-actions">
       <button id="rpReveal">公布解答</button>
@@ -327,7 +327,7 @@ function buildLayout(cfg, label, hard) {
       <button id="rpRestart" class="primary">再玩一次</button>
     </div>
     <a class="rp-cta" href="https://www.threads.com/@jppro.tw" target="_blank" rel="nofollow noopener">
-      <span class="rp-cta-main">👉 追蹤我的 Threads</span>
+      <span class="rp-cta-main">👉 追蹤台灣大挑戰 Threads</span>
     </a>
     <p class="rp-donate">歡迎點<a href="https://buymeacoffee.com/jppro.tw" target="_blank" rel="nofollow noopener">這裡</a>贊助我，做更多無廣告的挑戰</p>
   </div>
