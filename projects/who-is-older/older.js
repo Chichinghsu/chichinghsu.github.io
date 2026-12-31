@@ -1,13 +1,11 @@
 // 博愛座大挑戰 — static daily "who is older" game. No backend, no login, no build step.
 // People data is shared with 台灣九宮格 (../taiwan-grid/people.json); the daily
-// pairings live in puzzles.json. This file is logic + UI only.
+// published pairings in puzzles.json take priority over generated days.
 //
 // Routing: /projects/who-is-older/        → today's puzzle (Asia/Taipei)
 //          /projects/who-is-older/?p=7    → puzzle with permanent id 7
 //
-// Every puzzle is authored data. Nothing is generated at runtime — the difficulty
-// rules (close-age quota, tie days) live in tools/gen-puzzles.mjs, which writes
-// puzzles.json. That keeps a given puzzle id identical for everyone, forever.
+import { olderSchedule } from '../daily-puzzles.js';
 
 const ROUNDS = 7;
 const EXCLUDE_TAG = '已故';
@@ -141,16 +139,10 @@ export async function mountOlder(cfg) {
     return;
   }
 
-  const byPuzzleId = new Map(puzzles.map(p => [p.id, p]));
-  const firstDate = puzzles[0].date;
-
-  /* ---------- which puzzle? ---------- */
-
+  const extendArchive = olderSchedule(puzzles, pool, parseDob, ROUNDS);
   function puzzleForDate(dateKey) {
-    const exact = puzzles.find(p => p.date === dateKey);
-    if (exact) return exact;
-    const n = daysBetween(firstDate, dateKey);
-    return puzzles[((n % puzzles.length) + puzzles.length) % puzzles.length];
+    extendArchive(dateKey);
+    return puzzles[daysBetween(puzzles[0].date, dateKey)] || puzzles[0];
   }
 
   const params = new URLSearchParams(location.search);
@@ -158,14 +150,14 @@ export async function mountOlder(cfg) {
     ? params.get('date') : null;
 
   let today = debugDate || taipeiToday();
-  const todaysPuzzle = puzzleForDate(today);
+  let todaysPuzzle = puzzleForDate(today);
 
   // A puzzle is only reachable once its own date has arrived in Taipei — ?p= must
   // not leak tomorrow's pairings.
   const isPlayable = p => p.date <= today || p.id === todaysPuzzle.id;
   const wantedId = Number(params.get('p'));
-  const wanted = wantedId ? byPuzzleId.get(wantedId) : null;
-  const blocked = Boolean(wanted) && !isPlayable(wanted);
+  const wanted = puzzles.find(p => p.id === wantedId);
+  const blocked = Number.isInteger(wantedId) && wantedId > todaysPuzzle.id;
   const isArchive = Boolean(wanted) && !blocked && wanted.id !== todaysPuzzle.id;
 
   let puzzle = isArchive ? wanted : todaysPuzzle;
@@ -296,7 +288,7 @@ export async function mountOlder(cfg) {
 
   /* ---------- rounds ---------- */
 
-  // Authored rounds from puzzles.json. Each pair is [leftId, rightId] — the order
+  // Each puzzle preserves its pair order. Each pair is [leftId, rightId] — the order
   // is honoured so a puzzle looks exactly as authored. A pair naming a missing id,
   // or someone without a usable birthday, is dropped with a warning: the day plays
   // one round shorter rather than substituting a different matchup, so everyone
@@ -547,7 +539,7 @@ export async function mountOlder(cfg) {
   // must be usable, or no score is claimed. roundsFromPuzzle() is lenient (it drops
   // a broken pair and plays on), which would silently shift the round indices the
   // saved choices refer to.
-  function authoredRounds(p) {
+  function scoreRounds(p) {
     const out = [];
     for (const pair of (p.pairs || []).slice(0, ROUNDS)) {
       const [a, b] = (pair || []).map(id => byId.get(id));
@@ -564,7 +556,7 @@ export async function mountOlder(cfg) {
     if (!g || !Array.isArray(g.choices) || g.choices.length !== ROUNDS) return null;
     const answered = g.choices.filter(Boolean).length;
     if (!answered) return null;
-    const rs = authoredRounds(p);
+    const rs = scoreRounds(p);
     if (!rs) return { answered, score: null, finished: Boolean(g.finished) };
     const score = rs.reduce(
       (n, r, i) => n + (g.choices[i] && g.choices[i] === correctFor(r.left, r.right) ? 1 : 0), 0);
@@ -706,11 +698,7 @@ export async function mountOlder(cfg) {
     state = loadGame();
     if (DEBUG) {
       twolder.state = state;
-      // Which puzzle is actually on screen, and why. An authored date in the
-      // future is not served: puzzleForDate() falls back to cycling the list.
-      const exact = puzzles.some(x => x.date === today);
-      console.log(`[博愛座大挑戰] today=${today} → puzzle #${p.id} (date ${p.date}, `
-        + `${exact ? 'exact date match' : 'no puzzle authored for today, cycling the list'}), `
+      console.log(`[博愛座大挑戰] today=${today} → puzzle #${p.id} (date ${p.date}), `
         + `${rounds.length}/${ROUNDS} rounds, saved=${store.games[gameKey()] ? 'yes' : 'no'}`);
     }
     $('pno').textContent = `#${String(p.id).padStart(3, '0')}`;
@@ -756,7 +744,8 @@ export async function mountOlder(cfg) {
       if (d !== today) {
         today = d;
         store = readStore();
-        setPuzzle(puzzleForDate(today));
+        todaysPuzzle = puzzleForDate(today);
+        setPuzzle(todaysPuzzle);
       }
       scheduleRollover();
     }, Math.min(msUntilTaipeiMidnight() + 1000, 2147483000));
