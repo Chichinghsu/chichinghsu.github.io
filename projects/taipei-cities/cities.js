@@ -262,7 +262,7 @@ function buildLayout(cfg, label) {
       <div id="foundItems"></div>
     </div>
 
-    <div class="footer-note">${cfg.footer} | 追蹤我的 <a href="https://www.threads.com/@jppro.tw" target="_blank" rel="nofollow noopener">Threads</a></div>
+    <div class="footer-note">${cfg.footer}</div>
   </div>
 </div>
 
