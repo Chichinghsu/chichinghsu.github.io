@@ -132,3 +132,93 @@
 .lb-delete:hover{
   color:#e74c3c;
 }
+
+/* Keep the top of tall pickers and reports reachable on small screens. */
+.overlay > .report { margin-block:auto; }
+#modeBack { display:block; padding:6px 10px; background:none; }
+.mode-picker { display:grid; gap:12px; margin:20px 0 6px; }
+.mode-picker button {
+  position:relative;
+  padding:16px 36px 16px 16px;
+  background:white;
+  border-radius:12px;
+  font-size:18px;
+  font-weight:600;
+  white-space:normal;
+  text-align:left;
+}
+.mode-picker button::after {
+  content:'→';
+  position:absolute;
+  right:14px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--accent);
+}
+.mode-picker button:is(:hover,:focus-visible) {
+  border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 9%,white);
+}
+.mode-picker small {
+  display:block;
+  margin-top:5px;
+  font-size:12px;
+  line-height:1.5;
+  font-weight:400;
+}
+.dist.target {
+  fill:#ffba24 !important;
+  stroke:#773d00;
+  stroke-width:2px;
+  vector-effect:non-scaling-stroke;
+  transition:none;
+}
+.dist.incorrect { fill:var(--bad) !important; }
+@media (prefers-reduced-motion:no-preference) {
+  .dist.target { animation:targetPulse 1.6s ease-in-out infinite; }
+}
+@keyframes targetPulse { 50% { fill-opacity:.72; } }
+@media (prefers-reduced-motion:reduce) {
+  .dist.pop-anim { animation:none; }
+  .dist { transition:none; }
+}
+.hard .stats {
+  display:grid;
+  width:100%;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px 0;
+}
+.hard .stats > span { grid-column:span 2; }
+.hard .stats > span:first-child { grid-column:1 / 4; }
+.hard #timerDisplay { grid-area:1 / 4 / 2 / 7; text-align:right; }
+.hard .stats .wrong { text-align:center; }
+.hard .stats .wrong + span { text-align:right; }
+.hard .stats span { white-space:nowrap; }
+.hard .right, .hard .right b { color:var(--good); }
+.hard .wrong, .hard .wrong b { color:var(--bad); }
+.hard .progressWrap { height:6px; flex-shrink:0; }
+.hard .progressBar {
+  width:100%;
+  background:linear-gradient(to right,
+    var(--good) 0 var(--correct),
+    var(--bad) var(--correct) var(--answered),
+    #ffba24 var(--answered) var(--current),
+    var(--line) var(--current) 100%);
+}
+.hard .sidebar { gap:12px; }
+.hard .sidebar label { font-size:14px; font-weight:600; }
+#guessInput { min-width:0; }
+.hard .report .rp-score { font-size:clamp(24px,7vw,34px); }
+@media (max-width:760px) {
+  .hard .sidebar { padding:14px; gap:10px; }
+  .hard .mapArea { min-height:32vh; }
+  #guessInput { font-size:16px; }
+  .pick-card { padding:14px; }
+}
+.heading-mode { white-space:nowrap; }
+.report-mode { font-size:17px; color:var(--muted); }
+@media (max-width:380px) {
+  #reportCard h2 { font-size:20px; }
+}
+
+.footer-note { text-align:center; }

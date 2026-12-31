@@ -30,10 +30,7 @@ const setLabel = (cfg, cities, all) => cities.length === all.length
   : cities.map(c => c.name).join('+');
 
 // -------------------------------------------------------------------- picker
-// Gate the game on a city choice rather than booting a fixed set. The chosen
-// ids go into ?c= before mounting, so a result is shareable, bookmarkable, and
-// survives 再玩一次 (which is a location.reload) instead of dumping the player
-// back here.
+// Shared URLs open a round directly. 再玩一次 returns to the mode picker.
 function showPicker(cfg, DATA, onStart) {
   const allCities = DATA.cities;
   const sixCities = allCities.slice(0, 6); // The original 六都
@@ -44,6 +41,20 @@ function showPicker(cfg, DATA, onStart) {
 <div class="overlay show">
   <div class="report pick-card">
     <h2>${cfg.shareTitle}</h2>
+    <div class="rp-sub">請選擇遊戲模式</div>
+    <div class="mode-picker">
+      <button type="button" value="classic">經典模式
+        <small>自由輸入鄉鎮市區名稱</small></button>
+      <button type="button" value="hard">困難模式
+        <small>答出地圖裡面亮起來的那個鄉鎮市區</small></button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="cityPicker">
+  <div class="report pick-card">
+    <button type="button" id="modeBack">← 重選模式</button>
+    <h2 id="selectedMode" tabindex="-1"></h2>
     <div class="rp-sub">選擇想挑戰的縣市，可以複選</div>
     <div class="pick-list">
       <label class="pick-item" id="pickAllTaiwan">
@@ -96,8 +107,29 @@ function showPicker(cfg, DATA, onStart) {
   </div>
 </div>`;
 
+  const modePicker = document.querySelector('.mode-picker');
+  const modeOverlay = modePicker.closest('.overlay');
+  const cityPicker = document.getElementById('cityPicker');
+  const selectedMode = document.getElementById('selectedMode');
+  let modeButton;
+  modePicker.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+      modeButton = button;
+      selectedMode.textContent = button.value === 'hard' ? '困難模式' : '經典模式';
+      modeOverlay.classList.remove('show');
+      cityPicker.classList.add('show');
+      cityPicker.scrollTop = 0;
+      selectedMode.focus({ preventScroll: true });
+    });
+  });
+  document.getElementById('modeBack').addEventListener('click', () => {
+    cityPicker.classList.remove('show');
+    modeOverlay.classList.add('show');
+    modeButton.focus();
+  });
+
   const allTaiwanBox = document.getElementById('pickAllTaiwan').querySelector('input');
-  const mainPickerList = document.querySelector('.overlay.show .report .pick-list');
+  const mainPickerList = cityPicker.querySelector('.pick-list');
   const sixCityBoxes = mainPickerList ? [...mainPickerList.querySelectorAll(':scope > .pick-item:not(#pickAllTaiwan):not(.pick-other-btn) input')] : [];
   const otherCityBoxes = [...document.querySelectorAll('#otherCitiesOverlay .pick-item input')];
   const allCityBoxes = [...sixCityBoxes, ...otherCityBoxes];
@@ -108,6 +140,15 @@ function showPicker(cfg, DATA, onStart) {
     if (allTaiwanBox.checked) return allCities.map(c => c.id);
     return allCityBoxes.filter(b => b.checked).map(b => b.value);
   };
+
+  function startSelection(ids) {
+    const hard = modeButton.value === 'hard';
+    gtag('event', hard ? 'hard_city_selected' : 'city_selected', {
+      cities: ids.join(','),
+      city_count: ids.length
+    });
+    onStart(ids, hard);
+  }
 
   function sync() {
     const isAllChecked = allTaiwanBox.checked;
@@ -157,11 +198,7 @@ function showPicker(cfg, DATA, onStart) {
     sync();
     const ids = chosen();
     if (ids.length) {
-      gtag('event', 'city_selected', {
-        cities: ids.join(','),
-        city_count: ids.length
-      });
-      onStart(ids);
+      startSelection(ids);
     }
   });
 
@@ -191,27 +228,21 @@ function showPicker(cfg, DATA, onStart) {
   document.getElementById('otherDone').addEventListener('click', () => {
     const ids = chosen();
     if (ids.length) {
-      gtag('event', 'city_selected', {
-        cities: ids.join(','),
-        city_count: ids.length
-      });
-      onStart(ids);
+      startSelection(ids);
     }
   });
 
   startBtn.addEventListener('click', () => {
     const ids = chosen();
-    gtag('event', 'city_selected', {
-      cities: ids.join(','),
-      city_count: ids.length
-    });
-    onStart(ids);
+    startSelection(ids);
   });
   sync();
 }
 
 // ---------------------------------------------------------------------- DOM
-function buildLayout(cfg, label) {
+function buildLayout(cfg, label, hard) {
+  const mode = hard ? '困難模式' : '經典模式';
+  document.body.classList.toggle('hard', hard);
   document.body.innerHTML = `
 <div class="topbar">
   <div class="brand">
@@ -222,8 +253,13 @@ function buildLayout(cfg, label) {
     </div>
   </div>
   <div class="stats">
+    ${hard ? `
+    <span><b id="question"></b> / <span id="totalCount"></span></span>
+    <span class="right">正確 <b id="foundCount"></b></span>
+    <span class="wrong">錯誤 <b id="wrongCount"></b></span>
+    <span>還剩 <b id="remaining"></b></span>` : `
     <span>解鎖 <b id="foundCount">0</b> / <span id="totalCount">0</span></span>
-    <span class="pct"><b id="pctCount">0.0%</b></span>
+    <span class="pct"><b id="pctCount">0.0%</b></span>`}
     <span id="timerDisplay">計時 <b>00:00</b></span>
   </div>
 </div>
@@ -245,12 +281,14 @@ function buildLayout(cfg, label) {
   </div>
 
   <div class="sidebar">
+    ${hard ? '<label for="guessInput">請輸入地圖中亮起的鄉鎮市區名稱（後面不用加「鄉鎮市區」）</label>' : ''}
     <form id="guessForm" autocomplete="off">
-      <input id="guessInput" type="text" placeholder="請輸入區名 ..." />
+      <input id="guessInput" type="text" placeholder="請輸入 ..." />
       <button class="primary" type="submit">確定</button>
+      ${hard ? '<button type="button" id="skipBtn">跳過</button>' : ''}
     </form>
-    <div class="feedback" id="feedback"></div>
-    <div class="hint">${cfg.hint}<br>想不出來了就按「交卷」看成績單
+    <div class="feedback" id="feedback" role="status"></div>
+    <div class="hint">${hard ? '不確定的話可以先跳過，跳過的題目會最後會再出現。<br>如果答錯就錯了，只有一次機會。<br>放棄的話就按下方「交卷」，結算最後成績。' : cfg.hint + '<br>想不出來了就按「交卷」看成績單'}
       <br><a href="${location.pathname}">← 換其他縣市</a></div>
 
     <div style="display:flex; gap:8px;">
@@ -271,8 +309,9 @@ function buildLayout(cfg, label) {
 
 <div class="overlay" id="reportOverlay">
   <div class="report" id="reportCard">
-    <h2>${cfg.shareTitle}</h2>
+    <h2>${cfg.shareTitle}<br><span class="report-mode">${mode}</span></h2>
     <div class="rp-sub" id="rpDate"></div>
+    ${hard ? '<div id="lastAnswer"></div>' : ''}
     <div class="rp-rank" id="rpRank">—</div>
     <div class="rp-quip" id="rpQuip"></div>
     <div class="rp-score" id="rpScore">0.0%</div>
@@ -297,7 +336,7 @@ function buildLayout(cfg, label) {
 <div class="overlay" id="leaderboard">
   <div class="report">
     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-      <h2 style="margin:0;">我的戰績</h2>
+      <h2 style="margin:0;">我的戰績 · ${mode}</h2>
       <button id="lbClose" style="background:none; border:none; font-size:20px; cursor:pointer; padding:0; color:#999;">✕</button>
     </div>
     <div id="lbList"></div>
@@ -309,12 +348,11 @@ function buildLayout(cfg, label) {
     <h2>更多挑戰</h2>
     <div class="rp-sub"></div>
     <div class="games-list">
-      ${GAMES.filter(g => g.id !== cfg.id).map(g => `
-      <a class="game-item" href="${g.path}">
-        <span class="sw" style="background:${g.accent}"></span>
-        <span class="nm">${g.title}</span>
+      <a class="game-item" href="https://cchsu.tw/projects/" target="_blank" rel="nofollow noopener">
+        <span class="sw" style="background:#333"></span>
+        <span class="nm">看所有挑戰</span>
         <span class="go">→</span>
-      </a>`).join('')}
+      </a>
       <a class="game-item" href="https://apps.apple.com/ph/app/id6774146443" target="_blank" rel="nofollow noopener">
         <span class="sw" style="background:#333"></span>
         <span class="nm">日本車牌制霸 App (iOS)</span>
@@ -341,24 +379,20 @@ function buildLayout(cfg, label) {
     document.documentElement.style.setProperty('--lbl-zh', cfg.label.zh + 'px');
     document.documentElement.style.setProperty('--lbl-en', cfg.label.en + 'px');
   }
-  document.getElementById('switcher').innerHTML = '更多挑戰：' + GAMES
-    .filter(g => g.id !== cfg.id)
-    .map(g => `<a href="${g.path}">${g.title} →</a>`)
-    .join('') + '<a href="https://apps.apple.com/ph/app/id6774146443" target="_blank" rel="nofollow noopener">日本車牌制霸 App (iOS) →</a>';
 }
 
 // -------------------------------------------------------------------- mount
 export async function mountCities(cfg) {
   const DATA = await (await fetch(cfg.data)).json();
 
-  function start(ids, { push = false } = {}) {
+  function start(ids, { push = false, hard = false } = {}) {
     // Filter DATA.cities rather than map the ids, so the legend and report card
     // always read north-to-south regardless of what order they were ticked in.
     const cities = DATA.cities.filter(c => ids.includes(c.id));
-    if (push) history.replaceState(null, '', '?c=' + cities.map(c => c.id).join(','));
+    if (push) history.replaceState(null, '', '?c=' + cities.map(c => c.id).join(',') + (hard ? '&mode=hard' : ''));
     const label = setLabel(cfg, cities, DATA.cities);
-    buildLayout(cfg, label);
-    run(cfg, DATA, cities, label);
+    buildLayout(cfg, label, hard);
+    run(cfg, DATA, cities, label, hard);
   }
 
   // ?c= skips the picker entirely — that's what makes a shared result replayable.
@@ -366,13 +400,13 @@ export async function mountCities(cfg) {
   if (wanted) {
     const ids = wanted.split(',').map(s => s.trim());
     const known = DATA.cities.filter(c => ids.includes(c.id)).map(c => c.id);
-    start(known.length ? known : cfg.defaultCities);
+    start(known.length ? known : cfg.defaultCities, { hard: new URLSearchParams(location.search).get('mode') === 'hard' });
     return;
   }
-  showPicker(cfg, DATA, ids => start(ids, { push: true }));
+  showPicker(cfg, DATA, (ids, hard) => start(ids, { push: true, hard }));
 }
 
-function run(cfg, DATA, cities, label) {
+function run(cfg, DATA, cities, label, hard) {
   const cityIds = new Set(cities.map(c => c.id));
   const cityById = Object.fromEntries(cities.map(c => [c.id, c]));
 
@@ -384,9 +418,11 @@ function run(cfg, DATA, cities, label) {
   // comparable to the full 368, and mixing them together wouldn't mean anything.
   // The full set keeps the plain cfg.id so leaderboards saved before this existed
   // still show up.
-  const gameId = cities.length === DATA.cities.length
+  const baseId = cities.length === DATA.cities.length
     ? cfg.id
     : `${cfg.id}:${cities.map(c => c.id).sort().join(',')}`;
+
+  const gameId = hard ? baseId + ':hard' : baseId;
 
   // ---- timer ----
   let startTime = null;
@@ -511,7 +547,7 @@ function run(cfg, DATA, cities, label) {
     found.add(id);
     const p = pathEls[id];
     p.setAttribute('class', 'dist found pop-anim');
-    p.style.fill = cityById[d.city].accent;
+    p.style.fill = hard ? 'var(--good)' : cityById[d.city].accent;
     drawLabel(d);
     updateStats();
     addFoundListItem(d, isGuess);
@@ -522,10 +558,32 @@ function run(cfg, DATA, cities, label) {
   let finalScore = null; // frozen at 交卷 or 公布解答, whichever comes first
   let scoreSaved = false; // prevent duplicate score entries
 
-  function endGame() {
+  function endGame(reason = 'submitted') {
     if (submitted) return;
     submitted = true;
     stopTimer();
+    if (hard) {
+      elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+      document.querySelector('#timerDisplay b').textContent = formatTime(elapsedSeconds);
+      clearTimeout(advanceTimer);
+      skip.disabled = true;
+      if (queue.length) pathEls[queue[0]].classList.remove('target');
+      vb = { ...HOME };
+      applyVB();
+      updateStats();
+      saveResult();
+      gtag('event', 'hard_game_complete', {
+        cities_played: [...cityIds].join(','),
+        score: Math.round(finalScore.count / TOTAL * 1000) / 10,
+        districts_found: finalScore.count,
+        districts_incorrect: wrong.size,
+        districts_unanswered: queue.length,
+        districts_total: TOTAL,
+        time_seconds: elapsedSeconds,
+        skip_count: skips,
+        completion_type: reason
+      });
+    }
     input.disabled = true;
     input.placeholder = '已交卷';
     form.querySelector('button[type=submit]').disabled = true;
@@ -538,9 +596,9 @@ function run(cfg, DATA, cities, label) {
   // otherwise 交卷 afterwards reads the revealed districts back as 100%.
   function revealAllRemaining() {
     if (!finalScore) finalScore = snapshotScore();
-    endGame();
+    endGame('revealed');
     districts.forEach(d => {
-      if (found.has(d.id)) return;
+      if (found.has(d.id) || wrong.has(d.id)) return;
       found.add(d.id);
       pathEls[d.id].setAttribute('class', 'dist revealed');
       pathEls[d.id].style.fill = '#c7ccd4';
@@ -564,6 +622,18 @@ function run(cfg, DATA, cities, label) {
     const count = finalScore ? finalScore.count : found.size;
     document.getElementById('foundCount').textContent = count;
     document.getElementById('totalCount').textContent = TOTAL;
+    if (hard) {
+      const active = submitted || !queue.length ? 0 : 1;
+      document.getElementById('question').textContent = count + wrong.size + active;
+      document.getElementById('wrongCount').textContent = wrong.size;
+      document.getElementById('remaining').textContent = queue.length - active;
+      const bar = document.getElementById('progressBar');
+      bar.style.setProperty('--correct', count / TOTAL * 100 + '%');
+      bar.style.setProperty('--answered', (count + wrong.size) / TOTAL * 100 + '%');
+      bar.style.setProperty('--current', (count + wrong.size + active) / TOTAL * 100 + '%');
+      updateLegendProgress();
+      return;
+    }
     const pct = (count / TOTAL * 100).toFixed(1);
     document.getElementById('pctCount').textContent = pct + '%';
     document.getElementById('progressBar').style.width = pct + '%';
@@ -584,12 +654,82 @@ function run(cfg, DATA, cities, label) {
   const form = document.getElementById('guessForm');
   const input = document.getElementById('guessInput');
   const feedback = document.getElementById('feedback');
-  input.addEventListener('input', startTimer);
+  const skip = document.getElementById('skipBtn');
+  const wrong = new Set();
+  const queue = hard ? districts.map(d => d.id) : [];
+  let skips = 0;
+  let advanceTimer = null;
+
+  function showTarget() {
+    advanceTimer = null;
+    const id = queue[0];
+    const path = pathEls[id];
+    fillLayer.appendChild(path);
+    path.classList.add('target');
+    const [left, top, right, bottom] = byId[id].bbox;
+    const scale = Math.min(1, 4 * Math.max((right - left) / HOME.w, (bottom - top) / HOME.h));
+    const w = HOME.w * scale, h = HOME.h * scale;
+    vb = { x: clamp(HOME.x, (left + right - w) / 2, HOME.x + HOME.w - w),
+           y: clamp(HOME.y, (top + bottom - h) / 2, HOME.y + HOME.h - h), w, h };
+    applyVB();
+    skip.disabled = queue.length < 2;
+    input.readOnly = false;
+    updateStats();
+  }
+
+  function answerTarget(ids) {
+    const id = queue.shift();
+    const d = byId[id];
+    const correct = ids?.includes(id);
+    if (correct) {
+      revealDistrict(id, { isGuess: true });
+    } else {
+      wrong.add(id);
+      pathEls[id].setAttribute('class', 'dist incorrect');
+      drawLabel(d);
+    }
+    input.value = '';
+    feedback.className = 'feedback ' + (correct ? 'ok' : 'no');
+    feedback.textContent = (correct ? '✓ 正確！' : '✗ 錯誤，答案是') + cityById[d.city].name + d.name;
+    if (!queue.length) {
+      finalScore = snapshotScore();
+      const last = document.getElementById('lastAnswer');
+      last.className = feedback.className;
+      last.textContent = '最後一題 ' + feedback.textContent;
+      endGame('completed');
+      showReport();
+    } else if (correct) {
+      showTarget();
+    } else {
+      skip.disabled = true;
+      updateStats();
+      input.readOnly = true;
+      advanceTimer = setTimeout(showTarget, 750);
+    }
+    if (!submitted) input.focus();
+  }
+
+  if (hard) {
+    skip.addEventListener('click', () => {
+      pathEls[queue[0]].classList.remove('target');
+      queue.push(queue.shift());
+      skips++;
+      input.value = '';
+      feedback.textContent = '已跳過，稍後再答';
+      feedback.className = 'feedback';
+      showTarget();
+      input.focus();
+    });
+  } else {
+    input.addEventListener('input', startTimer);
+  }
   form.addEventListener('submit', e => {
     e.preventDefault();
+    if (submitted || advanceTimer !== null) return;
     const raw = input.value.trim();
     if (!raw) return;
     const ids = aliasMap[norm(raw)];
+    if (hard) return answerTarget(ids);
     if (!ids || !ids.length) {
       feedback.textContent = '"' + raw + '" — 沒有這個 QQ';
       feedback.className = 'feedback no';
@@ -637,7 +777,7 @@ function run(cfg, DATA, cities, label) {
     if (!finalScore) finalScore = snapshotScore();
     const pctNum = finalScore.count / TOTAL * 100;
     const rank = rankFor(pctNum);
-    gtag('event', 'game_complete', {
+    if (!hard) gtag('event', 'game_complete', {
       cities_played: [...cityIds].join(','),
       score: Math.round(pctNum * 10) / 10,
       districts_found: finalScore.count,
@@ -658,11 +798,20 @@ function run(cfg, DATA, cities, label) {
       return '<div class="rp-line"><span class="sw" style="background:' + c.accent + '"></span>' +
         c.name + '<span class="v">' + f + '/' + c.count + '</span></div>';
     }).join('');
+    if (hard) {
+      document.getElementById('rpScore').textContent = '正確率 ' + pctNum.toFixed(1) + '%';
+      document.getElementById('rpCount').textContent =
+        `正確 ${finalScore.count}　錯誤 ${wrong.size}　未作答 ${queue.length}`;
+    }
+    saveResult();
+    overlay.classList.add('show');
+  }
+
+  function saveResult() {
     if (!scoreSaved) {
       saveScore(gameId, { count: finalScore.count, total: TOTAL, time: elapsedSeconds });
       scoreSaved = true;
     }
-    overlay.classList.add('show');
   }
 
   document.getElementById('submitBtn').addEventListener('click', () => {
@@ -671,7 +820,7 @@ function run(cfg, DATA, cities, label) {
     endGame();
     showReport();
   });
-  document.getElementById('rpRestart').addEventListener('click', () => location.reload());
+  document.getElementById('rpRestart').addEventListener('click', () => location.assign(location.pathname));
   document.getElementById('rpReveal').addEventListener('click', () => {
     overlay.classList.remove('show');
     revealAllRemaining();
@@ -788,6 +937,15 @@ function run(cfg, DATA, cities, label) {
   document.getElementById('zoomOut').addEventListener('click', () => zoomAt(1.25, vb.x + vb.w / 2, vb.y + vb.h / 2));
   document.getElementById('zoomReset').addEventListener('click', () => { vb = { ...HOME }; applyVB(); });
 
-  updateStats();
+  if (hard) {
+    for (let i = queue.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [queue[i], queue[j]] = [queue[j], queue[i]];
+    }
+    showTarget();
+    startTimer();
+  } else {
+    updateStats();
+  }
   input.focus();
 }
