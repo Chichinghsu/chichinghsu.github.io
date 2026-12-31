@@ -554,6 +554,13 @@ function run(cfg, DATA, cities, label, hard) {
     return true;
   }
 
+  // Protect an unfinished round on Back, reload, and tab close.
+  function warnBeforeLeaving(event) {
+    event.preventDefault();
+    event.returnValue = true;
+  }
+  window.addEventListener('beforeunload', warnBeforeLeaving);
+
   let submitted = false;
   let finalScore = null; // frozen at 交卷 or 公布解答, whichever comes first
   let scoreSaved = false; // prevent duplicate score entries
@@ -561,11 +568,11 @@ function run(cfg, DATA, cities, label, hard) {
   function endGame(reason = 'submitted') {
     if (submitted) return;
     submitted = true;
+    window.removeEventListener('beforeunload', warnBeforeLeaving);
     stopTimer();
     if (hard) {
       elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
       document.querySelector('#timerDisplay b').textContent = formatTime(elapsedSeconds);
-      clearTimeout(advanceTimer);
       skip.disabled = true;
       if (queue.length) pathEls[queue[0]].classList.remove('target');
       vb = { ...HOME };
@@ -658,10 +665,8 @@ function run(cfg, DATA, cities, label, hard) {
   const wrong = new Set();
   const queue = hard ? districts.map(d => d.id) : [];
   let skips = 0;
-  let advanceTimer = null;
 
   function showTarget() {
-    advanceTimer = null;
     const id = queue[0];
     const path = pathEls[id];
     fillLayer.appendChild(path);
@@ -669,8 +674,8 @@ function run(cfg, DATA, cities, label, hard) {
     const [left, top, right, bottom] = byId[id].bbox;
     const scale = Math.min(1, 4 * Math.max((right - left) / HOME.w, (bottom - top) / HOME.h));
     const w = HOME.w * scale, h = HOME.h * scale;
-    vb = { x: clamp(HOME.x, (left + right - w) / 2, HOME.x + HOME.w - w),
-           y: clamp(HOME.y, (top + bottom - h) / 2, HOME.y + HOME.h - h), w, h };
+    // Keep edge districts centered too, even when the frame extends past HOME.
+    vb = { x: (left + right - w) / 2, y: (top + bottom - h) / 2, w, h };
     applyVB();
     skip.disabled = queue.length < 2;
     input.readOnly = false;
@@ -698,13 +703,8 @@ function run(cfg, DATA, cities, label, hard) {
       last.textContent = '最後一題 ' + feedback.textContent;
       endGame('completed');
       showReport();
-    } else if (correct) {
-      showTarget();
     } else {
-      skip.disabled = true;
-      updateStats();
-      input.readOnly = true;
-      advanceTimer = setTimeout(showTarget, 750);
+      showTarget();
     }
     if (!submitted) input.focus();
   }
@@ -725,7 +725,7 @@ function run(cfg, DATA, cities, label, hard) {
   }
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (submitted || advanceTimer !== null) return;
+    if (submitted) return;
     const raw = input.value.trim();
     if (!raw) return;
     const ids = aliasMap[norm(raw)];
