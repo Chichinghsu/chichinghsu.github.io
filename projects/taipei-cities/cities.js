@@ -215,8 +215,11 @@ function buildLayout(cfg, label) {
   document.body.innerHTML = `
 <div class="topbar">
   <div class="brand">
-    <h1>${label}${cfg.heading}</h1>
-    <div class="switcher" id="switcher"></div>
+    <h1>${label}${cfg.heading}<span class="heading-mode">（${mode}）</span></h1>
+    <div class="switcher" id="switcher">更多挑戰：
+      <a href="https://cchsu.tw/projects/" target="_blank" rel="nofollow noopener">看所有挑戰 →</a>
+      <a href="https://apps.apple.com/ph/app/id6774146443" target="_blank" rel="nofollow noopener">日本車牌制霸 App (iOS) →</a>
+    </div>
   </div>
   <div class="stats">
     <span>解鎖 <b id="foundCount">0</b> / <span id="totalCount">0</span></span>
