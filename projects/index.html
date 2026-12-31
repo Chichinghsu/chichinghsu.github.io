@@ -208,8 +208,6 @@ const ROWS = [
   ]},
   { title:'地理挑戰', color:'var(--red)', games:[
     { title:'全台 368 行政區', teaser:'全台 368 行政區大挑戰，你記得有哪些嗎？可單選縣市', path:'/projects/taipei-cities/', glyph:'🗺️', badge:'NEW' },
-    { title:'畫台灣', teaser:'一筆畫出台灣或縣市的輪廓，看看能拿幾分。', path:'/projects/draw-taiwan/', glyph:'✏️', badge:'NEW' },
-    { title:'颱置遠', teaser:'你是台灣，在太平洋上閃躲颱風，看你能撐多久。', path:'/projects/taiwan-typhoon/', glyph:'🌀', badge:'NEW' },
   ]},
   { title:'國道挑戰', color:'var(--green)', games:[
     { title:'國道一號',   teaser:'中山高速公路，交流道、系統、服務區。',   path:'/projects/freeway/',    glyph:'🛣️'},
@@ -225,9 +223,14 @@ const ROWS = [
   { title:'博愛座大挑戰',     teaser:'一次兩個名人，誰才能坐博愛座？猜猜誰比較老。',   path:'/projects/who-is-older/', glyph:'👵' },
   { title:'台挑估估王', teaser:'估估台灣的數據，雲林縣有幾隻豬？台北市有幾台垃圾車？', path:'/projects/slide-and-guess/', glyph:'🎯', badge:'NEW' },
   ]},
-  { title:'其他挑戰', color:'var(--green)', games:[
-    { title:'日本車牌制霸 App', teaser:'蒐集日本各地車牌的 iOS App。',          path:'https://apps.apple.com/ph/app/id6774146443', glyph:'🇯🇵', external:true },
+  { title:'日本挑戰', color:'var(--green)', games:[
+  { title:'日本都道府縣', teaser:'從北海道到沖繩，你記得幾個都道府縣？', path:'/projects/japan-prefectures/', glyph:'🇯🇵', badge:'NEW' },
+  { title:'日本車牌制霸 App', teaser:'蒐集日本各地車牌的 iOS App。',          path:'https://apps.apple.com/ph/app/id6774146443', glyph:'🇯🇵', external:true },
   ]},
+  { title:'問號挑戰', color:'var(--blue)', games:[
+    { title:'畫台灣', teaser:'一筆畫出台灣或縣市的輪廓，看看能拿幾分。', path:'/projects/draw-taiwan/', glyph:'✏️', badge:'NEW' },
+    { title:'颱置遠', teaser:'你是台灣，在太平洋上閃躲颱風，看你能撐多久。', path:'/projects/taiwan-typhoon/', glyph:'🌀', badge:'NEW' },
+  ]}
 ];
 
 const attrs = g => g.external ? ' target="_blank" rel="nofollow noopener"' : '';
