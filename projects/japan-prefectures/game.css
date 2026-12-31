@@ -1,0 +1,11 @@
+.dist { fill-rule: evenodd; }
+.dist-label[fill] { fill: #6c7480; }
+#guessInput { min-width: 0; font-size: 16px; }
+.footer-note a { color: inherit; }
+.progressBar { background: var(--accent); }
+@media (max-width: 760px) {
+  .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progressBar { transition: none; }
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-61JT1LW9PW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-61JT1LW9PW', { 'anonymize_ip': true });
+  </script>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>日本都道府縣挑戰 | 台灣大挑戰</title>
+<link rel="icon" type="image/x-icon" href="https://cchsu.tw/projects/img/logo.png">
+<meta name="description" content="從北海道到沖繩，你能在空白地圖上填出日本全部 47 個都道府縣嗎？支援繁體中文、日文漢字、假名和英文字母。">
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="台灣大挑戰" />
+<meta property="og:title" content="日本都道府縣挑戰 | 台灣大挑戰" />
+<meta property="og:description" content="從北海道到沖繩，你能在空白地圖上填出日本全部 47 個都道府縣嗎？支援繁體中文、日文漢字、假名和英文字母。">
+<meta property="og:image" content="https://cchsu.tw/projects/japan-prefectures/img/og-image.webp" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://cchsu.tw/projects/japan-prefectures/">
+<meta property="og:locale" content="zh_TW" />
+
+<link rel="stylesheet" href="/projects/quiz/quiz.css">
+<link rel="stylesheet" href="/projects/taipei-cities/cities.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<p role="status">正在載入地圖…</p>
+<script type="module">
+import { mountCities } from '/projects/taipei-cities/cities.js';
+import { prefectureData } from './game.js';
+import { answers, normalize } from './names.mjs';
+
+mountCities({
+  id: 'japan-prefectures',
+  relatedGame: 'taipei-cities',
+  data: 'map.json',
+  prepareData: prefectureData,
+  singleMode: true,
+  analyticsCity: 'japan',
+  brand: '台灣大挑戰',
+  allLabel: '',
+  heading: '日本都道府縣挑戰',
+  shareTitle: '日本都道府縣挑戰',
+  hashtag: '#日本都道府縣挑戰',
+  unit: '都道府縣',
+  hint: '支援繁體中文、日文漢字、假名和英文字母。<br>開始輸入即計時，可省略「都、道、府、縣」。',
+  footer: `
+      純屬好玩，不代表官方。歡迎點<a href="https://buymeacoffee.com/jppro.tw" target="_blank" rel="nofollow noopener">這裡</a>贊助我，做更多無廣告的挑戰。<br>
+      地圖經簡化及重新投影<br>
+      <a href="https://www.geoboundaries.org/api/current/gbOpen/JPN/ADM1/">geoBoundaries gbOpen JPN ADM1</a> ·
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>
+      出典：<a href="https://www.e-stat.go.jp/gis/statmap-search?type=2">令和2年国勢調査 小地域境界データ（e-Stat）</a>
+    `,
+  normalize,
+  aliases: Object.fromEntries(answers),
+  map: {
+    home: { x: 0, y: 0, w: 1000, h: 1100 },
+    stroke: 1.8, fontFor: () => 16,
+    divider: 'M40 565 H155 L575 180 V35',
+  },
+  ranks: [
+    {min:100, title:'日本全制霸', quip:''},
+    {min:80, title:'日本八成制霸', quip:''},
+    {min:50, title:'一半日本', quip:''},
+    {min:10, title:'趕快去訂機票', quip:''},
+    {min:0, title:'忘記作答？', quip:''},
+  ],
+});
+</script>
+</body>
+</html>

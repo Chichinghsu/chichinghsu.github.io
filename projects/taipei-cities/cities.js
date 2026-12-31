@@ -241,13 +241,15 @@ function showPicker(cfg, DATA, onStart) {
 
 // ---------------------------------------------------------------------- DOM
 function buildLayout(cfg, label, hard) {
-  const mode = hard ? '困難模式' : '經典模式';
+  const mode = cfg.singleMode ? '' : (hard ? '困難模式' : '經典模式');
+  const related = GAMES.find(game => game.id === cfg.relatedGame);
   document.body.classList.toggle('hard', hard);
   document.body.innerHTML = `
 <div class="topbar">
   <div class="brand">
-    <h1>${label}${cfg.heading}<span class="heading-mode">（${mode}）</span></h1>
+    <h1>${label}${cfg.heading}${mode ? `<span class="heading-mode">（${mode}）</span>` : ''}</h1>
     <div class="switcher" id="switcher">更多挑戰：
+      ${related ? `<a data-related="header" href="${related.path}" target="_blank" rel="noopener">${related.title} →</a>` : ''}
       <a href="https://cchsu.tw/projects/" target="_blank" rel="nofollow noopener">看所有挑戰 →</a>
       <a href="https://apps.apple.com/ph/app/id6774146443" target="_blank" rel="nofollow noopener">日本車牌制霸 App (iOS) →</a>
     </div>
@@ -283,13 +285,13 @@ function buildLayout(cfg, label, hard) {
   <div class="sidebar">
     ${hard ? '<label for="guessInput">請輸入地圖中亮起的鄉鎮市區名稱（後面不用加「鄉鎮市區」）</label>' : ''}
     <form id="guessForm" autocomplete="off">
-      <input id="guessInput" type="text" placeholder="請輸入 ..." />
+      <input id="guessInput" type="text" aria-label="${cfg.unit || '鄉鎮市區'}名稱" placeholder="請輸入${cfg.unit || ' ...'}" />
       <button class="primary" type="submit">確定</button>
       ${hard ? '<button type="button" id="skipBtn">跳過</button>' : ''}
     </form>
     <div class="feedback" id="feedback" role="status"></div>
     <div class="hint">${hard ? '不確定的話可以先跳過，跳過的題目會最後會再出現。<br>如果答錯就錯了，只有一次機會。<br>放棄的話就按下方「交卷」，結算最後成績。' : cfg.hint + '<br>想不出來了就按「交卷」看成績單'}
-      <br><a href="${location.pathname}">← 換其他縣市</a></div>
+      ${cfg.singleMode ? '' : `<br><a href="${location.pathname}">← 換其他縣市</a>`}</div>
 
     <div style="display:flex; gap:8px;">
       <button id="revealBtn" style="flex:1;">公布解答</button>
@@ -299,7 +301,7 @@ function buildLayout(cfg, label, hard) {
     <div class="legend" id="legend"></div>
 
     <div class="found-list" id="foundList">
-      <h3>已找到的區</h3>
+      <h3>已找到的${cfg.unit || '區'}</h3>
       <div id="foundItems"></div>
     </div>
 
@@ -309,7 +311,7 @@ function buildLayout(cfg, label, hard) {
 
 <div class="overlay" id="reportOverlay">
   <div class="report" id="reportCard">
-    <h2>${cfg.shareTitle}<br><span class="report-mode">${mode}</span></h2>
+    <h2>${cfg.shareTitle}${mode ? `<br><span class="report-mode">${mode}</span>` : ''}</h2>
     <div class="rp-sub" id="rpDate"></div>
     ${hard ? '<div id="lastAnswer"></div>' : ''}
     <div class="rp-rank" id="rpRank">—</div>
@@ -336,8 +338,8 @@ function buildLayout(cfg, label, hard) {
 <div class="overlay" id="leaderboard">
   <div class="report">
     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-      <h2 style="margin:0;">我的戰績 · ${mode}</h2>
-      <button id="lbClose" style="background:none; border:none; font-size:20px; cursor:pointer; padding:0; color:#999;">✕</button>
+      <h2 style="margin:0;">我的戰績${mode ? ' · ' + mode : ''}</h2>
+      ${cfg.singleMode ? '' : `<button id="lbClose" style="background:none; border:none; font-size:20px; cursor:pointer; padding:0; color:#999;">✕</button>`}
     </div>
     <div id="lbList"></div>
   </div>
@@ -348,6 +350,11 @@ function buildLayout(cfg, label, hard) {
     <h2>更多挑戰</h2>
     <div class="rp-sub"></div>
     <div class="games-list">
+      ${related ? `<a class="game-item" data-related="report" href="${related.path}" target="_blank" rel="noopener">
+        <span class="sw" style="background:${related.accent}"></span>
+        <span class="nm">${related.title}</span>
+        <span class="go">→</span>
+      </a>` : ''}
       <a class="game-item" href="https://cchsu.tw/projects/" target="_blank" rel="nofollow noopener">
         <span class="sw" style="background:#333"></span>
         <span class="nm">看所有挑戰</span>
@@ -362,6 +369,12 @@ function buildLayout(cfg, label, hard) {
     <div class="rp-actions"><button id="gamesClose" class="primary">關閉</button></div>
   </div>
 </div>`;
+
+  if (!cfg.analyticsCity) document.querySelectorAll('[data-related]').forEach(link => {
+    link.addEventListener('click', () => window.gtag?.('event', 'challenge_click', {
+      game_id: cfg.id, destination_game: related.id, link_location: link.dataset.related,
+    }));
+  });
 
   const gamesOverlay = document.getElementById('gamesOverlay');
   document.getElementById('rpMore').addEventListener('click', e => {
@@ -383,7 +396,17 @@ function buildLayout(cfg, label, hard) {
 
 // -------------------------------------------------------------------- mount
 export async function mountCities(cfg) {
-  const DATA = await (await fetch(cfg.data)).json();
+  let DATA;
+  try {
+    const response = await fetch(cfg.data);
+    if (!response.ok) throw Error('Map request failed: ' + response.status);
+    const raw = await response.json();
+    DATA = cfg.prepareData ? cfg.prepareData(raw) : raw;
+  } catch (error) {
+    console.error(error);
+    document.body.innerHTML = '<p role="alert">地圖載入失敗，<a href="">重新載入</a></p>';
+    return;
+  }
 
   function start(ids, { push = false, hard = false } = {}) {
     // Filter DATA.cities rather than map the ids, so the legend and report card
@@ -395,6 +418,8 @@ export async function mountCities(cfg) {
     run(cfg, DATA, cities, label, hard);
   }
 
+  if (cfg.singleMode) return start(DATA.cities.map(c => c.id));
+
   // ?c= skips the picker entirely — that's what makes a shared result replayable.
   const wanted = new URLSearchParams(location.search).get('c');
   if (wanted) {
@@ -404,6 +429,32 @@ export async function mountCities(cfg) {
     return;
   }
   showPicker(cfg, DATA, (ids, hard) => start(ids, { push: true, hard }));
+}
+
+function fitDistricts(districts) {
+  // ---- viewBox frame: the bbox of what's actually in play, plus a margin ----
+  const bb = districts.reduce((a, d) => [
+    Math.min(a[0], d.bbox[0]), Math.min(a[1], d.bbox[1]),
+    Math.max(a[2], d.bbox[2]), Math.max(a[3], d.bbox[3]),
+  ], [Infinity, Infinity, -Infinity, -Infinity]);
+  const PAD = Math.max(bb[2] - bb[0], bb[3] - bb[1]) * 0.04;
+  const HOME = { x: bb[0] - PAD, y: bb[1] - PAD, w: bb[2] - bb[0] + PAD * 2, h: bb[3] - bb[1] + PAD * 2 };
+
+  // Type and border widths are anchored to the DISTRICTS, not the frame.
+  // Frame width runs 191 units (臺北 alone) to 1809 (六都) — a 9x spread — but
+  // 永和 is the same 16 units across either way. Sizing off the frame meant a
+  // 六都 board drew 永和 with a label wider than the district and a border
+  // thicker than it, i.e. it broke exactly where the map is densest. The median
+  // minor-axis is stable (48-75) across every city combination, so use that.
+  const minorAxis = d => Math.min(d.bbox[2] - d.bbox[0], d.bbox[3] - d.bbox[1]);
+  const REF = [...districts].map(minorAxis).sort((a, b) => a - b)[districts.length >> 1];
+  // Ratios chosen to reproduce the previous 雙北 rendering to within a hair.
+  const clamp = (lo, v, hi) => Math.max(lo, Math.min(hi, v));
+  return {
+    home: HOME,
+    stroke: REF * 0.05,
+    fontFor: d => clamp(REF * 0.105, minorAxis(d) * 0.34, REF * 0.30),
+  };
 }
 
 function run(cfg, DATA, cities, label, hard) {
@@ -433,42 +484,40 @@ function run(cfg, DATA, cities, label, hard) {
     const secs = seconds % 60;
     return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
   };
+  const updateTimer = () => {
+    elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+    document.querySelector('#timerDisplay b').textContent = formatTime(elapsedSeconds);
+  };
+  const trackRound = (event, details = {}) => window.gtag?.('event', event, {
+    game_id: cfg.id,
+    game_mode: hard ? 'hard' : 'classic',
+    districts_total: TOTAL,
+    ...details,
+  });
   const startTimer = () => {
     if (startTime) return;
     startTime = Date.now();
-    timerInterval = setInterval(() => {
-      elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
-      document.querySelector('#timerDisplay b').textContent = formatTime(elapsedSeconds);
-    }, 100);
+    timerInterval = setInterval(updateTimer, 100);
+    if (cfg.analyticsCity) {
+      window.gtag?.('event', 'city_selected', { cities: cfg.analyticsCity });
+    } else {
+      trackRound('game_start');
+    }
   };
   const stopTimer = () => {
-    if (timerInterval) clearInterval(timerInterval);
+    if (!timerInterval) return;
+    clearInterval(timerInterval);
+    updateTimer();
   };
 
-  // ---- viewBox frame: the bbox of what's actually in play, plus a margin ----
-  const bb = districts.reduce((a, d) => [
-    Math.min(a[0], d.bbox[0]), Math.min(a[1], d.bbox[1]),
-    Math.max(a[2], d.bbox[2]), Math.max(a[3], d.bbox[3]),
-  ], [Infinity, Infinity, -Infinity, -Infinity]);
-  const PAD = Math.max(bb[2] - bb[0], bb[3] - bb[1]) * 0.04;
-  const HOME = { x: bb[0] - PAD, y: bb[1] - PAD, w: bb[2] - bb[0] + PAD * 2, h: bb[3] - bb[1] + PAD * 2 };
-
-  // Type and border widths are anchored to the DISTRICTS, not the frame.
-  // Frame width runs 191 units (臺北 alone) to 1809 (六都) — a 9x spread — but
-  // 永和 is the same 16 units across either way. Sizing off the frame meant a
-  // 六都 board drew 永和 with a label wider than the district and a border
-  // thicker than it, i.e. it broke exactly where the map is densest. The median
-  // minor-axis is stable (48-75) across every city combination, so use that.
-  const minorAxis = d => Math.min(d.bbox[2] - d.bbox[0], d.bbox[3] - d.bbox[1]);
-  const REF = [...districts].map(minorAxis).sort((a, b) => a - b)[districts.length >> 1];
-  // Ratios chosen to reproduce the previous 雙北 rendering to within a hair.
-  const STROKE = REF * 0.05;
+  const { home: HOME, stroke: STROKE, fontFor } = cfg.map || fitDistricts(districts);
 
   // ---- normalization / matching ----
   // 臺 and 台 are interchangeable. Suffixes (區/市/鎮/鄉) are preserved because
   // d.short already provides the suffix-less version. This prevents false matches
   // like "鹿港鎮" matching "鹿港區".
   function norm(str) {
+    if (cfg.normalize) return cfg.normalize(str);
     return str.toLowerCase()
       .normalize('NFKD')
       .replace(/[\u0300-\u036f]/g, '')
@@ -477,14 +526,15 @@ function run(cfg, DATA, cities, label, hard) {
   }
   // A guess maps to a LIST of ids: 中正/中山/信義 repeat across 縣市, so once
   // more cities are added one typed name should unlock all of them.
-  const aliasMap = {};
+  const aliasMap = Object.create(null);
   function addAlias(alias, id) {
     const n = norm(alias);
     if (!n || !byId[id]) return;
     (aliasMap[n] ||= []).push(id);
     aliasMap[n] = [...new Set(aliasMap[n])];
   }
-  districts.forEach(d => {
+  // Fixed maps supply their own complete list of accepted names.
+  if (!cfg.singleMode) districts.forEach(d => {
     const city = cityById[d.city].name;
     addAlias(d.name, d.id);
     addAlias(d.short, d.id);
@@ -502,6 +552,12 @@ function run(cfg, DATA, cities, label, hard) {
   // ---- draw ----
   const fillLayer = document.getElementById('fillLayer');
   const labelsLayer = document.getElementById('labelsLayer');
+  if (cfg.map?.divider) {
+    fillLayer.before(el('path', {
+      d: cfg.map.divider, fill: 'none', stroke: '#b6bec9',
+      'stroke-width': 2, 'stroke-dasharray': '9 7',
+    }));
+  }
   const pathEls = {};
   districts.forEach(d => {
     // Unsolved districts are tinted towards their city's accent — barely
@@ -516,15 +572,6 @@ function run(cfg, DATA, cities, label, hard) {
     pathEls[d.id] = p;
   });
 
-  // Label type is sized to the district it sits in — 中正 and 石碇 differ by an
-  // order of magnitude in area, and one shared size either overflows the small
-  // ones or vanishes in the big ones.
-  const clamp = (lo, v, hi) => Math.max(lo, Math.min(hi, v));
-  const fontFor = d => clamp(REF * 0.105, minorAxis(d) * 0.34, REF * 0.30);
-
-  // Chinese only. The English line doubled the vertical space every label
-  // needed, and in the 板橋/三重/中和 cluster that was the difference between
-  // crowded and unreadable — the English is still in the 已找到的區 list.
   function drawLabel(d, { muted = false } = {}) {
     const size = fontFor(d);
     // Dark ink with a white halo: labels sit on top of the white district
@@ -559,7 +606,7 @@ function run(cfg, DATA, cities, label, hard) {
     event.preventDefault();
     event.returnValue = true;
   }
-  window.addEventListener('beforeunload', warnBeforeLeaving);
+  if (!cfg.singleMode) window.addEventListener('beforeunload', warnBeforeLeaving);
 
   let submitted = false;
   let finalScore = null; // frozen at 交卷 or 公布解答, whichever comes first
@@ -571,24 +618,28 @@ function run(cfg, DATA, cities, label, hard) {
     window.removeEventListener('beforeunload', warnBeforeLeaving);
     stopTimer();
     if (hard) {
-      elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
-      document.querySelector('#timerDisplay b').textContent = formatTime(elapsedSeconds);
       skip.disabled = true;
       if (queue.length) pathEls[queue[0]].classList.remove('target');
       vb = { ...HOME };
       applyVB();
       updateStats();
       saveResult();
-      gtag('event', 'hard_game_complete', {
+    }
+    const score = Math.round(finalScore.count / TOTAL * 1000) / 10;
+    if (cfg.analyticsCity) {
+      window.gtag?.('event', 'game_complete', { cities_played: cfg.analyticsCity, score });
+    } else {
+      trackRound(hard ? 'hard_game_complete' : 'game_complete', {
         cities_played: [...cityIds].join(','),
-        score: Math.round(finalScore.count / TOTAL * 1000) / 10,
+        score,
         districts_found: finalScore.count,
-        districts_incorrect: wrong.size,
-        districts_unanswered: queue.length,
-        districts_total: TOTAL,
         time_seconds: elapsedSeconds,
-        skip_count: skips,
-        completion_type: reason
+        completion_type: reason,
+        ...(hard ? {
+          districts_incorrect: wrong.size,
+          districts_unanswered: queue.length,
+          skip_count: skips,
+        } : {}),
       });
     }
     input.disabled = true;
@@ -604,6 +655,12 @@ function run(cfg, DATA, cities, label, hard) {
   function revealAllRemaining() {
     if (!finalScore) finalScore = snapshotScore();
     endGame('revealed');
+    if (cfg.singleMode) {
+      saveResult();
+      document.getElementById('revealBtn').disabled = true;
+      document.querySelector('.found-list h3').textContent = '全部' + cfg.unit + '（灰色為未答出）';
+      document.getElementById('zoomReset').click();
+    }
     districts.forEach(d => {
       if (found.has(d.id) || wrong.has(d.id)) return;
       found.add(d.id);
@@ -723,9 +780,13 @@ function run(cfg, DATA, cities, label, hard) {
   } else {
     input.addEventListener('input', startTimer);
   }
+  const answerName = d => cfg.singleMode ? d.name : cityById[d.city].name + d.name;
+  let composing = false;
+  input.addEventListener('compositionstart', () => { composing = true; });
+  input.addEventListener('compositionend', () => { composing = false; });
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (submitted) return;
+    if (submitted || composing) return;
     const raw = input.value.trim();
     if (!raw) return;
     const ids = aliasMap[norm(raw)];
@@ -739,25 +800,25 @@ function run(cfg, DATA, cities, label, hard) {
     const newly = [];
     ids.forEach(id => { if (revealDistrict(id, { isGuess: true }) === true) newly.push(byId[id]); });
     if (newly.length) {
-      feedback.textContent = '✓ ' + newly.map(d => cityById[d.city].name + d.name).join('  +  ');
+      feedback.textContent = '✓ ' + newly.map(answerName).join('  +  ');
       feedback.className = 'feedback ok';
       input.value = '';
       if (found.size >= TOTAL && !submitted) {
         finalScore = snapshotScore();
-        endGame();
+        endGame('completed');
         showReport();
         return;
       }
     } else {
       feedback.textContent = '已解鎖: ' +
-        ids.map(id => cityById[byId[id].city].name + byId[id].name).join(', ');
+        ids.map(id => answerName(byId[id])).join(', ');
       feedback.className = 'feedback no';
     }
     input.focus();
   });
 
   document.getElementById('revealBtn').addEventListener('click', () => {
-    if (confirm('公布所有還沒解鎖的鄉鎮市區？成績會以目前的進度結算，之後不能再作答。')) revealAllRemaining();
+    if (confirm(`公布所有還沒解鎖的${cfg.unit || '鄉鎮市區'}？成績會以目前的進度結算，之後不能再作答。`)) revealAllRemaining();
   });
 
   // ---- 交卷 / report card ----
@@ -777,21 +838,15 @@ function run(cfg, DATA, cities, label, hard) {
     if (!finalScore) finalScore = snapshotScore();
     const pctNum = finalScore.count / TOTAL * 100;
     const rank = rankFor(pctNum);
-    if (!hard) gtag('event', 'game_complete', {
-      cities_played: [...cityIds].join(','),
-      score: Math.round(pctNum * 10) / 10,
-      districts_found: finalScore.count,
-      districts_total: TOTAL
-    });
     const dt = new Date();
     document.getElementById('rpDate').textContent =
       dt.getFullYear() + '.' + String(dt.getMonth() + 1).padStart(2, '0') + '.' + String(dt.getDate()).padStart(2, '0') +
-      ' · ' + label;
+      (label ? ' · ' + label : '');
     document.getElementById('rpRank').textContent = rank.title;
     document.getElementById('rpQuip').textContent = rank.quip;
     document.getElementById('rpScore').textContent = pctNum.toFixed(1) + '%';
     document.getElementById('rpTime').textContent = '耗時 ' + formatTime(elapsedSeconds);
-    document.getElementById('rpCount').textContent = finalScore.count + ' / ' + TOTAL + ' 區';
+    document.getElementById('rpCount').textContent = finalScore.count + ' / ' + TOTAL + ' ' + (cfg.unit || '區');
     document.getElementById('rpBar').style.width = Math.max(pctNum, 0.8) + '%';
     document.getElementById('rpLines').innerHTML = cities.map(c => {
       const f = finalScore.perCity[c.id] || 0;
@@ -831,7 +886,7 @@ function run(cfg, DATA, cities, label, hard) {
     setupLeaderboardOverlay($, gameId);
     leaderboardEl.classList.add('show');
   });
-  document.getElementById('lbClose').addEventListener('click', () => leaderboardEl.classList.remove('show'));
+  document.getElementById('lbClose')?.addEventListener('click', () => leaderboardEl.classList.remove('show'));
   overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('show'); });
   leaderboardEl.addEventListener('click', e => { if (e.target === leaderboardEl) leaderboardEl.classList.remove('show'); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') {
@@ -947,5 +1002,5 @@ function run(cfg, DATA, cities, label, hard) {
   } else {
     updateStats();
   }
-  input.focus();
+  if (!cfg.singleMode || matchMedia('(pointer:fine)').matches) input.focus();
 }

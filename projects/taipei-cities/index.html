@@ -16,7 +16,7 @@
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="台灣大挑戰" />
-<meta property="og:title" content="行政區大挑戰 | 台灣大挑戰" />
+<meta property="og:title" content="台灣行政區大挑戰 | 台灣大挑戰" />
 <meta property="og:description" content="六都 158 區 + 全台 22 縣市共 368 個鄉鎮市區。挑一個縣市、複選，或挑戰全台 368，你記得幾個？" />
 <meta property="og:image" content="https://cchsu.tw/projects/taipei-cities/img/og-image.webp" />
 <meta property="og:image:width" content="1200" />
@@ -33,6 +33,7 @@ import { mountCities } from '/projects/taipei-cities/cities.js';
 
 mountCities({
   id: 'taipei-cities',
+  relatedGame: 'japan-prefectures',
   data: 'districts.json',
   heading: '行政區挑戰',
   brand: '台灣大挑戰',
