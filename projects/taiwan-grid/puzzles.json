@@ -748,5 +748,14 @@
 
   { "id": 141, "date": "2027-01-01",
   "rows": ["occupation:政治人物", "education:國立臺灣大學", "occupation:立法委員"],
-  "columns": ["tags:離過婚", "tags:當過市長", "birth_city:台北市"] }
+  "columns": ["tags:離過婚", "tags:當過市長", "birth_city:台北市"] },
+
+  { "id": 142, "date": "2026-01-02",
+  "rows": ["occupation:歌手", "occupation:主持人", "occupation:運動員"],
+  "columns": ["birth_city:台中市", "birth_city:台南市", "birth_decade:1980年代"] },
+
+  { "id": 143, "date": "2026-01-03",
+  "rows": ["occupation:歌手", "occupation:政治人物", "tags:原住民"],
+  "columns": ["birth_decade:1990年代", "birth_city:台北市", "birth_city:台中市"] }
+
 ]
