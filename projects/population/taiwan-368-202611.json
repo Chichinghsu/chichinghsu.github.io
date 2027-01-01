@@ -1,0 +1,2216 @@
+{
+  "month": "2026-11",
+  "metric": "戶籍人口",
+  "source": "內政部戶政司 ODRP014",
+  "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11511",
+  "townships": [
+    {
+      "code": "65000010",
+      "county": "新北市",
+      "town": "板橋區",
+      "population": 546873
+    },
+    {
+      "code": "68000010",
+      "county": "桃園市",
+      "town": "桃園區",
+      "population": 478557
+    },
+    {
+      "code": "68000020",
+      "county": "桃園市",
+      "town": "中壢區",
+      "population": 438766
+    },
+    {
+      "code": "65000050",
+      "county": "新北市",
+      "town": "新莊區",
+      "population": 419512
+    },
+    {
+      "code": "65000030",
+      "county": "新北市",
+      "town": "中和區",
+      "population": 401542
+    },
+    {
+      "code": "65000020",
+      "county": "新北市",
+      "town": "三重區",
+      "population": 382340
+    },
+    {
+      "code": "64000120",
+      "county": "高雄市",
+      "town": "鳳山區",
+      "population": 351383
+    },
+    {
+      "code": "64000050",
+      "county": "高雄市",
+      "town": "三民區",
+      "population": 326903
+    },
+    {
+      "code": "66000080",
+      "county": "臺中市",
+      "town": "北屯區",
+      "population": 319533
+    },
+    {
+      "code": "65000060",
+      "county": "新北市",
+      "town": "新店區",
+      "population": 305103
+    },
+    {
+      "code": "63000030",
+      "county": "臺北市",
+      "town": "大安區",
+      "population": 279628
+    },
+    {
+      "code": "63000100",
+      "county": "臺北市",
+      "town": "內湖區",
+      "population": 265332
+    },
+    {
+      "code": "63000110",
+      "county": "臺北市",
+      "town": "士林區",
+      "population": 255306
+    },
+    {
+      "code": "63000080",
+      "county": "臺北市",
+      "town": "文山區",
+      "population": 252060
+    },
+    {
+      "code": "65000130",
+      "county": "新北市",
+      "town": "土城區",
+      "population": 242776
+    },
+    {
+      "code": "66000060",
+      "county": "臺中市",
+      "town": "西屯區",
+      "population": 238702
+    },
+    {
+      "code": "67000310",
+      "county": "臺南市",
+      "town": "永康區",
+      "population": 235956
+    },
+    {
+      "code": "63000120",
+      "county": "臺北市",
+      "town": "北投區",
+      "population": 233937
+    },
+    {
+      "code": "68000100",
+      "county": "桃園市",
+      "town": "平鎮區",
+      "population": 226704
+    },
+    {
+      "code": "10018010",
+      "county": "新竹市",
+      "town": "東區",
+      "population": 221746
+    },
+    {
+      "code": "10004010",
+      "county": "新竹縣",
+      "town": "竹北市",
+      "population": 221315
+    },
+    {
+      "code": "10007010",
+      "county": "彰化縣",
+      "town": "彰化市",
+      "population": 218083
+    },
+    {
+      "code": "68000080",
+      "county": "桃園市",
+      "town": "八德區",
+      "population": 216859
+    },
+    {
+      "code": "65000110",
+      "county": "新北市",
+      "town": "汐止區",
+      "population": 212090
+    },
+    {
+      "code": "63000040",
+      "county": "臺北市",
+      "town": "中山區",
+      "population": 210414
+    },
+    {
+      "code": "65000100",
+      "county": "新北市",
+      "town": "淡水區",
+      "population": 210398
+    },
+    {
+      "code": "66000280",
+      "county": "臺中市",
+      "town": "大里區",
+      "population": 210057
+    },
+    {
+      "code": "65000040",
+      "county": "新北市",
+      "town": "永和區",
+      "population": 209415
+    },
+    {
+      "code": "67000350",
+      "county": "臺南市",
+      "town": "安南區",
+      "population": 204590
+    },
+    {
+      "code": "66000270",
+      "county": "臺中市",
+      "town": "太平區",
+      "population": 201871
+    },
+    {
+      "code": "63000020",
+      "county": "臺北市",
+      "town": "信義區",
+      "population": 198982
+    },
+    {
+      "code": "64000030",
+      "county": "高雄市",
+      "town": "左營區",
+      "population": 197154
+    },
+    {
+      "code": "64000040",
+      "county": "高雄市",
+      "town": "楠梓區",
+      "population": 195122
+    },
+    {
+      "code": "65000140",
+      "county": "新北市",
+      "town": "蘆洲區",
+      "population": 194877
+    },
+    {
+      "code": "68000070",
+      "county": "桃園市",
+      "town": "龜山區",
+      "population": 190886
+    },
+    {
+      "code": "10013010",
+      "county": "屏東縣",
+      "town": "屏東市",
+      "population": 189823
+    },
+    {
+      "code": "66000070",
+      "county": "臺中市",
+      "town": "南屯區",
+      "population": 186258
+    },
+    {
+      "code": "63000010",
+      "county": "臺北市",
+      "town": "松山區",
+      "population": 185607
+    },
+    {
+      "code": "68000040",
+      "county": "桃園市",
+      "town": "楊梅區",
+      "population": 183195
+    },
+    {
+      "code": "67000320",
+      "county": "臺南市",
+      "town": "東區",
+      "population": 179317
+    },
+    {
+      "code": "65000070",
+      "county": "新北市",
+      "town": "樹林區",
+      "population": 175932
+    },
+    {
+      "code": "64000090",
+      "county": "高雄市",
+      "town": "前鎮區",
+      "population": 174925
+    },
+    {
+      "code": "68000050",
+      "county": "桃園市",
+      "town": "蘆竹區",
+      "population": 170835
+    },
+    {
+      "code": "63000070",
+      "county": "臺北市",
+      "town": "萬華區",
+      "population": 166954
+    },
+    {
+      "code": "66000090",
+      "county": "臺中市",
+      "town": "豐原區",
+      "population": 160526
+    },
+    {
+      "code": "64000080",
+      "county": "高雄市",
+      "town": "苓雅區",
+      "population": 159487
+    },
+    {
+      "code": "10018020",
+      "county": "新竹市",
+      "town": "北區",
+      "population": 154435
+    },
+    {
+      "code": "64000110",
+      "county": "高雄市",
+      "town": "小港區",
+      "population": 152815
+    },
+    {
+      "code": "10020020",
+      "county": "嘉義市",
+      "town": "西區",
+      "population": 145092
+    },
+    {
+      "code": "66000050",
+      "county": "臺中市",
+      "town": "北區",
+      "population": 142958
+    },
+    {
+      "code": "63000050",
+      "county": "臺北市",
+      "town": "中正區",
+      "population": 142571
+    },
+    {
+      "code": "64000020",
+      "county": "高雄市",
+      "town": "鼓山區",
+      "population": 140018
+    },
+    {
+      "code": "65000170",
+      "county": "新北市",
+      "town": "林口區",
+      "population": 139655
+    },
+    {
+      "code": "66000030",
+      "county": "臺中市",
+      "town": "南區",
+      "population": 128425
+    },
+    {
+      "code": "68000090",
+      "county": "桃園市",
+      "town": "龍潭區",
+      "population": 126596
+    },
+    {
+      "code": "67000340",
+      "county": "臺南市",
+      "town": "北區",
+      "population": 124987
+    },
+    {
+      "code": "10007100",
+      "county": "彰化縣",
+      "town": "員林市",
+      "population": 121401
+    },
+    {
+      "code": "67000330",
+      "county": "臺南市",
+      "town": "南區",
+      "population": 118076
+    },
+    {
+      "code": "10020010",
+      "county": "嘉義市",
+      "town": "東區",
+      "population": 116413
+    },
+    {
+      "code": "63000060",
+      "county": "臺北市",
+      "town": "大同區",
+      "population": 115548
+    },
+    {
+      "code": "65000090",
+      "county": "新北市",
+      "town": "三峽區",
+      "population": 114913
+    },
+    {
+      "code": "66000040",
+      "county": "臺中市",
+      "town": "西區",
+      "population": 112415
+    },
+    {
+      "code": "64000140",
+      "county": "高雄市",
+      "town": "大寮區",
+      "population": 111568
+    },
+    {
+      "code": "63000090",
+      "county": "臺北市",
+      "town": "南港區",
+      "population": 111453
+    },
+    {
+      "code": "66000170",
+      "county": "臺中市",
+      "town": "潭子區",
+      "population": 109097
+    },
+    {
+      "code": "10009010",
+      "county": "雲林縣",
+      "town": "斗六市",
+      "population": 108909
+    },
+    {
+      "code": "10005050",
+      "county": "苗栗縣",
+      "town": "頭份市",
+      "population": 108301
+    },
+    {
+      "code": "10014010",
+      "county": "臺東縣",
+      "town": "臺東市",
+      "population": 102013
+    },
+    {
+      "code": "66000130",
+      "county": "臺中市",
+      "town": "沙鹿區",
+      "population": 101989
+    },
+    {
+      "code": "64000170",
+      "county": "高雄市",
+      "town": "仁武區",
+      "population": 100838
+    },
+    {
+      "code": "10008030",
+      "county": "南投縣",
+      "town": "草屯鎮",
+      "population": 98252
+    },
+    {
+      "code": "10004020",
+      "county": "新竹縣",
+      "town": "竹東鎮",
+      "population": 97424
+    },
+    {
+      "code": "10015010",
+      "county": "花蓮縣",
+      "town": "花蓮市",
+      "population": 95543
+    },
+    {
+      "code": "10008010",
+      "county": "南投縣",
+      "town": "南投市",
+      "population": 95264
+    },
+    {
+      "code": "65000150",
+      "county": "新北市",
+      "town": "五股區",
+      "population": 95174
+    },
+    {
+      "code": "66000180",
+      "county": "臺中市",
+      "town": "大雅區",
+      "population": 94061
+    },
+    {
+      "code": "64000190",
+      "county": "高雄市",
+      "town": "岡山區",
+      "population": 93992
+    },
+    {
+      "code": "10002010",
+      "county": "宜蘭縣",
+      "town": "宜蘭市",
+      "population": 93886
+    },
+    {
+      "code": "68000030",
+      "county": "桃園市",
+      "town": "大溪區",
+      "population": 93218
+    },
+    {
+      "code": "68000060",
+      "county": "桃園市",
+      "town": "大園區",
+      "population": 91898
+    },
+    {
+      "code": "10005040",
+      "county": "苗栗縣",
+      "town": "竹南鎮",
+      "population": 91590
+    },
+    {
+      "code": "66000120",
+      "county": "臺中市",
+      "town": "清水區",
+      "population": 90347
+    },
+    {
+      "code": "65000080",
+      "county": "新北市",
+      "town": "鶯歌區",
+      "population": 89423
+    },
+    {
+      "code": "10007030",
+      "county": "彰化縣",
+      "town": "和美鎮",
+      "population": 85833
+    },
+    {
+      "code": "10004050",
+      "county": "新竹縣",
+      "town": "湖口鄉",
+      "population": 85218
+    },
+    {
+      "code": "10005010",
+      "county": "苗栗縣",
+      "town": "苗栗市",
+      "population": 85120
+    },
+    {
+      "code": "10015050",
+      "county": "花蓮縣",
+      "town": "吉安鄉",
+      "population": 82668
+    },
+    {
+      "code": "66000230",
+      "county": "臺中市",
+      "town": "烏日區",
+      "population": 82563
+    },
+    {
+      "code": "10007020",
+      "county": "彰化縣",
+      "town": "鹿港鎮",
+      "population": 81496
+    },
+    {
+      "code": "10018030",
+      "county": "新竹市",
+      "town": "香山區",
+      "population": 79945
+    },
+    {
+      "code": "10017060",
+      "county": "基隆市",
+      "town": "安樂區",
+      "population": 79399
+    },
+    {
+      "code": "66000250",
+      "county": "臺中市",
+      "town": "龍井區",
+      "population": 79394
+    },
+    {
+      "code": "68000120",
+      "county": "桃園市",
+      "town": "觀音區",
+      "population": 78565
+    },
+    {
+      "code": "65000160",
+      "county": "新北市",
+      "town": "泰山區",
+      "population": 78369
+    },
+    {
+      "code": "67000270",
+      "county": "臺南市",
+      "town": "仁德區",
+      "population": 77784
+    },
+    {
+      "code": "66000020",
+      "county": "臺中市",
+      "town": "東區",
+      "population": 77594
+    },
+    {
+      "code": "10008020",
+      "county": "南投縣",
+      "town": "埔里鎮",
+      "population": 75498
+    },
+    {
+      "code": "67000370",
+      "county": "臺南市",
+      "town": "中西區",
+      "population": 74334
+    },
+    {
+      "code": "67000010",
+      "county": "臺南市",
+      "town": "新營區",
+      "population": 73944
+    },
+    {
+      "code": "66000110",
+      "county": "臺中市",
+      "town": "大甲區",
+      "population": 72381
+    },
+    {
+      "code": "67000360",
+      "county": "臺南市",
+      "town": "安平區",
+      "population": 71980
+    },
+    {
+      "code": "67000280",
+      "county": "臺南市",
+      "town": "歸仁區",
+      "population": 71254
+    },
+    {
+      "code": "10009030",
+      "county": "雲林縣",
+      "town": "虎尾鎮",
+      "population": 71100
+    },
+    {
+      "code": "10010050",
+      "county": "嘉義縣",
+      "town": "民雄鄉",
+      "population": 69162
+    },
+    {
+      "code": "66000140",
+      "county": "臺中市",
+      "town": "梧棲區",
+      "population": 68100
+    },
+    {
+      "code": "10002020",
+      "county": "宜蘭縣",
+      "town": "羅東鎮",
+      "population": 67952
+    },
+    {
+      "code": "64000130",
+      "county": "高雄市",
+      "town": "林園區",
+      "population": 66798
+    },
+    {
+      "code": "66000160",
+      "county": "臺中市",
+      "town": "神岡區",
+      "population": 62939
+    },
+    {
+      "code": "10016010",
+      "county": "澎湖縣",
+      "town": "馬公市",
+      "population": 62742
+    },
+    {
+      "code": "66000260",
+      "county": "臺中市",
+      "town": "霧峰區",
+      "population": 61969
+    },
+    {
+      "code": "10004060",
+      "county": "新竹縣",
+      "town": "新豐鄉",
+      "population": 60153
+    },
+    {
+      "code": "67000120",
+      "county": "臺南市",
+      "town": "佳里區",
+      "population": 57994
+    },
+    {
+      "code": "66000240",
+      "county": "臺中市",
+      "town": "大肚區",
+      "population": 54701
+    },
+    {
+      "code": "67000190",
+      "county": "臺南市",
+      "town": "善化區",
+      "population": 54034
+    },
+    {
+      "code": "10013020",
+      "county": "屏東縣",
+      "town": "潮州鎮",
+      "population": 53372
+    },
+    {
+      "code": "10002080",
+      "county": "宜蘭縣",
+      "town": "冬山鄉",
+      "population": 52951
+    },
+    {
+      "code": "66000150",
+      "county": "臺中市",
+      "town": "后里區",
+      "population": 52529
+    },
+    {
+      "code": "10013130",
+      "county": "屏東縣",
+      "town": "內埔鄉",
+      "population": 52505
+    },
+    {
+      "code": "10007110",
+      "county": "彰化縣",
+      "town": "溪湖鎮",
+      "population": 52385
+    },
+    {
+      "code": "10017070",
+      "county": "基隆市",
+      "town": "信義區",
+      "population": 52172
+    },
+    {
+      "code": "10017020",
+      "county": "基隆市",
+      "town": "七堵區",
+      "population": 51837
+    },
+    {
+      "code": "10017010",
+      "county": "基隆市",
+      "town": "中正區",
+      "population": 51171
+    },
+    {
+      "code": "68000110",
+      "county": "桃園市",
+      "town": "新屋區",
+      "population": 49784
+    },
+    {
+      "code": "64000060",
+      "county": "高雄市",
+      "town": "新興區",
+      "population": 49709
+    },
+    {
+      "code": "10008040",
+      "county": "南投縣",
+      "town": "竹山鎮",
+      "population": 49301
+    },
+    {
+      "code": "10013050",
+      "county": "屏東縣",
+      "town": "萬丹鄉",
+      "population": 48495
+    },
+    {
+      "code": "64000240",
+      "county": "高雄市",
+      "town": "路竹區",
+      "population": 48381
+    },
+    {
+      "code": "10009130",
+      "county": "雲林縣",
+      "town": "麥寮鄉",
+      "population": 48197
+    },
+    {
+      "code": "10010120",
+      "county": "嘉義縣",
+      "town": "水上鄉",
+      "population": 46332
+    },
+    {
+      "code": "66000100",
+      "county": "臺中市",
+      "town": "東勢區",
+      "population": 46006
+    },
+    {
+      "code": "10007200",
+      "county": "彰化縣",
+      "town": "二林鎮",
+      "population": 45744
+    },
+    {
+      "code": "10013030",
+      "county": "屏東縣",
+      "town": "東港鎮",
+      "population": 45470
+    },
+    {
+      "code": "10017050",
+      "county": "基隆市",
+      "town": "中山區",
+      "population": 45170
+    },
+    {
+      "code": "64000200",
+      "county": "高雄市",
+      "town": "橋頭區",
+      "population": 43948
+    },
+    {
+      "code": "10007060",
+      "county": "彰化縣",
+      "town": "福興鄉",
+      "population": 43789
+    },
+    {
+      "code": "65000230",
+      "county": "新北市",
+      "town": "八里區",
+      "population": 43576
+    },
+    {
+      "code": "10009040",
+      "county": "雲林縣",
+      "town": "西螺鎮",
+      "population": 43568
+    },
+    {
+      "code": "64000180",
+      "county": "高雄市",
+      "town": "鳥松區",
+      "population": 43269
+    },
+    {
+      "code": "10009020",
+      "county": "雲林縣",
+      "town": "斗南鎮",
+      "population": 43097
+    },
+    {
+      "code": "10007080",
+      "county": "彰化縣",
+      "town": "花壇鄉",
+      "population": 43035
+    },
+    {
+      "code": "10005020",
+      "county": "苗栗縣",
+      "town": "苑裡鎮",
+      "population": 42805
+    },
+    {
+      "code": "67000070",
+      "county": "臺南市",
+      "town": "麻豆區",
+      "population": 42487
+    },
+    {
+      "code": "67000180",
+      "county": "臺南市",
+      "town": "新化區",
+      "population": 41742
+    },
+    {
+      "code": "10002090",
+      "county": "宜蘭縣",
+      "town": "五結鄉",
+      "population": 41642
+    },
+    {
+      "code": "10010130",
+      "county": "嘉義縣",
+      "town": "中埔鄉",
+      "population": 40908
+    },
+    {
+      "code": "09020010",
+      "county": "金門縣",
+      "town": "金城鎮",
+      "population": 40129
+    },
+    {
+      "code": "10007170",
+      "county": "彰化縣",
+      "town": "社頭鄉",
+      "population": 39928
+    },
+    {
+      "code": "10010020",
+      "county": "嘉義縣",
+      "town": "朴子市",
+      "population": 39793
+    },
+    {
+      "code": "10010010",
+      "county": "嘉義縣",
+      "town": "太保市",
+      "population": 39607
+    },
+    {
+      "code": "64000150",
+      "county": "高雄市",
+      "town": "大樹區",
+      "population": 39606
+    },
+    {
+      "code": "10017040",
+      "county": "基隆市",
+      "town": "仁愛區",
+      "population": 39102
+    },
+    {
+      "code": "10007130",
+      "county": "彰化縣",
+      "town": "大村鄉",
+      "population": 38357
+    },
+    {
+      "code": "10017030",
+      "county": "基隆市",
+      "town": "暖暖區",
+      "population": 38203
+    },
+    {
+      "code": "67000200",
+      "county": "臺南市",
+      "town": "新市區",
+      "population": 38166
+    },
+    {
+      "code": "10007120",
+      "county": "彰化縣",
+      "town": "田中鎮",
+      "population": 37922
+    },
+    {
+      "code": "10007050",
+      "county": "彰化縣",
+      "town": "伸港鄉",
+      "population": 37893
+    },
+    {
+      "code": "10007070",
+      "county": "彰化縣",
+      "town": "秀水鄉",
+      "population": 36988
+    },
+    {
+      "code": "10002050",
+      "county": "宜蘭縣",
+      "town": "礁溪鄉",
+      "population": 36484
+    },
+    {
+      "code": "10009060",
+      "county": "雲林縣",
+      "town": "北港鎮",
+      "population": 36460
+    },
+    {
+      "code": "10002030",
+      "county": "宜蘭縣",
+      "town": "蘇澳鎮",
+      "population": 36146
+    },
+    {
+      "code": "64000310",
+      "county": "高雄市",
+      "town": "美濃區",
+      "population": 35568
+    },
+    {
+      "code": "09020040",
+      "county": "金門縣",
+      "town": "金寧鄉",
+      "population": 35081
+    },
+    {
+      "code": "65000120",
+      "county": "新北市",
+      "town": "瑞芳區",
+      "population": 34998
+    },
+    {
+      "code": "64000290",
+      "county": "高雄市",
+      "town": "梓官區",
+      "population": 34494
+    },
+    {
+      "code": "10008060",
+      "county": "南投縣",
+      "town": "名間鄉",
+      "population": 34035
+    },
+    {
+      "code": "10007160",
+      "county": "彰化縣",
+      "town": "永靖鄉",
+      "population": 33870
+    },
+    {
+      "code": "64000160",
+      "county": "高雄市",
+      "town": "大社區",
+      "population": 33513
+    },
+    {
+      "code": "10005060",
+      "county": "苗栗縣",
+      "town": "後龍鎮",
+      "population": 33321
+    },
+    {
+      "code": "10004030",
+      "county": "新竹縣",
+      "town": "新埔鎮",
+      "population": 33156
+    },
+    {
+      "code": "10007190",
+      "county": "彰化縣",
+      "town": "北斗鎮",
+      "population": 32857
+    },
+    {
+      "code": "67000290",
+      "county": "臺南市",
+      "town": "關廟區",
+      "population": 32855
+    },
+    {
+      "code": "64000300",
+      "county": "高雄市",
+      "town": "旗山區",
+      "population": 32836
+    },
+    {
+      "code": "10007150",
+      "county": "彰化縣",
+      "town": "埔心鄉",
+      "population": 32830
+    },
+    {
+      "code": "10002070",
+      "county": "宜蘭縣",
+      "town": "員山鄉",
+      "population": 32209
+    },
+    {
+      "code": "10010140",
+      "county": "嘉義縣",
+      "town": "竹崎鄉",
+      "population": 31698
+    },
+    {
+      "code": "10013170",
+      "county": "屏東縣",
+      "town": "新園鄉",
+      "population": 31336
+    },
+    {
+      "code": "66000210",
+      "county": "臺中市",
+      "town": "外埔區",
+      "population": 30596
+    },
+    {
+      "code": "10005030",
+      "county": "苗栗縣",
+      "town": "通霄鎮",
+      "population": 30403
+    },
+    {
+      "code": "10005090",
+      "county": "苗栗縣",
+      "town": "公館鄉",
+      "population": 30138
+    },
+    {
+      "code": "09020030",
+      "county": "金門縣",
+      "town": "金湖鎮",
+      "population": 30106
+    },
+    {
+      "code": "10007140",
+      "county": "彰化縣",
+      "town": "埔鹽鄉",
+      "population": 29687
+    },
+    {
+      "code": "67000210",
+      "county": "臺南市",
+      "town": "安定區",
+      "population": 29576
+    },
+    {
+      "code": "10007230",
+      "county": "彰化縣",
+      "town": "芳苑鄉",
+      "population": 29446
+    },
+    {
+      "code": "10010040",
+      "county": "嘉義縣",
+      "town": "大林鎮",
+      "population": 29345
+    },
+    {
+      "code": "64000250",
+      "county": "高雄市",
+      "town": "湖內區",
+      "population": 29118
+    },
+    {
+      "code": "10013060",
+      "county": "屏東縣",
+      "town": "長治鄉",
+      "population": 29019
+    },
+    {
+      "code": "10009070",
+      "county": "雲林縣",
+      "town": "古坑鄉",
+      "population": 28732
+    },
+    {
+      "code": "10010070",
+      "county": "嘉義縣",
+      "town": "新港鄉",
+      "population": 28698
+    },
+    {
+      "code": "64000260",
+      "county": "高雄市",
+      "town": "茄萣區",
+      "population": 28387
+    },
+    {
+      "code": "10013040",
+      "county": "屏東縣",
+      "town": "恆春鎮",
+      "population": 28284
+    },
+    {
+      "code": "64000210",
+      "county": "高雄市",
+      "town": "燕巢區",
+      "population": 28161
+    },
+    {
+      "code": "10002040",
+      "county": "宜蘭縣",
+      "town": "頭城鎮",
+      "population": 27857
+    },
+    {
+      "code": "10007220",
+      "county": "彰化縣",
+      "town": "埤頭鄉",
+      "population": 27537
+    },
+    {
+      "code": "64000070",
+      "county": "高雄市",
+      "town": "前金區",
+      "population": 27398
+    },
+    {
+      "code": "10009090",
+      "county": "雲林縣",
+      "town": "莿桐鄉",
+      "population": 26982
+    },
+    {
+      "code": "10009050",
+      "county": "雲林縣",
+      "town": "土庫鎮",
+      "population": 26968
+    },
+    {
+      "code": "10007260",
+      "county": "彰化縣",
+      "town": "溪州鄉",
+      "population": 26842
+    },
+    {
+      "code": "10004040",
+      "county": "新竹縣",
+      "town": "關西鎮",
+      "population": 26835
+    },
+    {
+      "code": "64000230",
+      "county": "高雄市",
+      "town": "阿蓮區",
+      "population": 26468
+    },
+    {
+      "code": "10007210",
+      "county": "彰化縣",
+      "town": "田尾鄉",
+      "population": 24875
+    },
+    {
+      "code": "67000140",
+      "county": "臺南市",
+      "town": "西港區",
+      "population": 24702
+    },
+    {
+      "code": "10013090",
+      "county": "屏東縣",
+      "town": "里港鄉",
+      "population": 24649
+    },
+    {
+      "code": "67000030",
+      "county": "臺南市",
+      "town": "白河區",
+      "population": 24595
+    },
+    {
+      "code": "10002060",
+      "county": "宜蘭縣",
+      "town": "壯圍鄉",
+      "population": 24519
+    },
+    {
+      "code": "64000100",
+      "county": "高雄市",
+      "town": "旗津區",
+      "population": 24321
+    },
+    {
+      "code": "67000130",
+      "county": "臺南市",
+      "town": "學甲區",
+      "population": 24222
+    },
+    {
+      "code": "10009110",
+      "county": "雲林縣",
+      "town": "二崙鄉",
+      "population": 23740
+    },
+    {
+      "code": "10009190",
+      "county": "雲林縣",
+      "town": "口湖鄉",
+      "population": 23651
+    },
+    {
+      "code": "65000180",
+      "county": "新北市",
+      "town": "深坑區",
+      "population": 23478
+    },
+    {
+      "code": "67000020",
+      "county": "臺南市",
+      "town": "鹽水區",
+      "population": 23227
+    },
+    {
+      "code": "10010030",
+      "county": "嘉義縣",
+      "town": "布袋鎮",
+      "population": 23061
+    },
+    {
+      "code": "10013100",
+      "county": "屏東縣",
+      "town": "鹽埔鄉",
+      "population": 22840
+    },
+    {
+      "code": "66000190",
+      "county": "臺中市",
+      "town": "新社區",
+      "population": 22368
+    },
+    {
+      "code": "10009170",
+      "county": "雲林縣",
+      "town": "元長鄉",
+      "population": 22182
+    },
+    {
+      "code": "10013160",
+      "county": "屏東縣",
+      "town": "枋寮鄉",
+      "population": 22010
+    },
+    {
+      "code": "65000210",
+      "county": "新北市",
+      "town": "三芝區",
+      "population": 21955
+    },
+    {
+      "code": "10009120",
+      "county": "雲林縣",
+      "town": "崙背鄉",
+      "population": 21951
+    },
+    {
+      "code": "64000010",
+      "county": "高雄市",
+      "town": "鹽埕區",
+      "population": 21562
+    },
+    {
+      "code": "10013110",
+      "county": "屏東縣",
+      "town": "高樹鄉",
+      "population": 21529
+    },
+    {
+      "code": "10002100",
+      "county": "宜蘭縣",
+      "town": "三星鄉",
+      "population": 21461
+    },
+    {
+      "code": "67000080",
+      "county": "臺南市",
+      "town": "下營區",
+      "population": 21441
+    },
+    {
+      "code": "10009200",
+      "county": "雲林縣",
+      "town": "水林鄉",
+      "population": 21437
+    },
+    {
+      "code": "10010090",
+      "county": "嘉義縣",
+      "town": "東石鄉",
+      "population": 21388
+    },
+    {
+      "code": "10013080",
+      "county": "屏東縣",
+      "town": "九如鄉",
+      "population": 21280
+    },
+    {
+      "code": "10007090",
+      "county": "彰化縣",
+      "town": "芬園鄉",
+      "population": 21060
+    },
+    {
+      "code": "10015030",
+      "county": "花蓮縣",
+      "town": "玉里鎮",
+      "population": 20903
+    },
+    {
+      "code": "67000090",
+      "county": "臺南市",
+      "town": "六甲區",
+      "population": 20599
+    },
+    {
+      "code": "67000050",
+      "county": "臺南市",
+      "town": "後壁區",
+      "population": 20536
+    },
+    {
+      "code": "67000100",
+      "county": "臺南市",
+      "town": "官田區",
+      "population": 20434
+    },
+    {
+      "code": "10009160",
+      "county": "雲林縣",
+      "town": "臺西鄉",
+      "population": 20351
+    },
+    {
+      "code": "10015040",
+      "county": "花蓮縣",
+      "town": "新城鄉",
+      "population": 20322
+    },
+    {
+      "code": "10004070",
+      "county": "新竹縣",
+      "town": "芎林鄉",
+      "population": 20298
+    },
+    {
+      "code": "67000150",
+      "county": "臺南市",
+      "town": "七股區",
+      "population": 20125
+    },
+    {
+      "code": "65000280",
+      "county": "新北市",
+      "town": "萬里區",
+      "population": 19899
+    },
+    {
+      "code": "10009180",
+      "county": "雲林縣",
+      "town": "四湖鄉",
+      "population": 19883
+    },
+    {
+      "code": "10010080",
+      "county": "嘉義縣",
+      "town": "六腳鄉",
+      "population": 19743
+    },
+    {
+      "code": "67000040",
+      "county": "臺南市",
+      "town": "柳營區",
+      "population": 19586
+    },
+    {
+      "code": "65000270",
+      "county": "新北市",
+      "town": "金山區",
+      "population": 19481
+    },
+    {
+      "code": "09020020",
+      "county": "金門縣",
+      "town": "金沙鎮",
+      "population": 19466
+    },
+    {
+      "code": "10013120",
+      "county": "屏東縣",
+      "town": "萬巒鄉",
+      "population": 18392
+    },
+    {
+      "code": "67000060",
+      "county": "臺南市",
+      "town": "東山區",
+      "population": 18150
+    },
+    {
+      "code": "66000010",
+      "county": "臺中市",
+      "town": "中區",
+      "population": 17921
+    },
+    {
+      "code": "64000280",
+      "county": "高雄市",
+      "town": "彌陀區",
+      "population": 17558
+    },
+    {
+      "code": "10015110",
+      "county": "花蓮縣",
+      "town": "秀林鄉",
+      "population": 17334
+    },
+    {
+      "code": "67000160",
+      "county": "臺南市",
+      "town": "將軍區",
+      "population": 17301
+    },
+    {
+      "code": "66000220",
+      "county": "臺中市",
+      "town": "大安區",
+      "population": 17282
+    },
+    {
+      "code": "10009080",
+      "county": "雲林縣",
+      "town": "大埤鄉",
+      "population": 17265
+    },
+    {
+      "code": "10013210",
+      "county": "屏東縣",
+      "town": "佳冬鄉",
+      "population": 17038
+    },
+    {
+      "code": "10010150",
+      "county": "嘉義縣",
+      "town": "梅山鄉",
+      "population": 16994
+    },
+    {
+      "code": "10015060",
+      "county": "花蓮縣",
+      "town": "壽豐鄉",
+      "population": 16536
+    },
+    {
+      "code": "10016020",
+      "county": "澎湖縣",
+      "town": "湖西鄉",
+      "population": 16260
+    },
+    {
+      "code": "10014040",
+      "county": "臺東縣",
+      "town": "卑南鄉",
+      "population": 16154
+    },
+    {
+      "code": "10005100",
+      "county": "苗栗縣",
+      "town": "銅鑼鄉",
+      "population": 16129
+    },
+    {
+      "code": "10009100",
+      "county": "雲林縣",
+      "town": "林內鄉",
+      "population": 16121
+    },
+    {
+      "code": "10007040",
+      "county": "彰化縣",
+      "town": "線西鄉",
+      "population": 16005
+    },
+    {
+      "code": "10008100",
+      "county": "南投縣",
+      "town": "國姓鄉",
+      "population": 15663
+    },
+    {
+      "code": "10010100",
+      "county": "嘉義縣",
+      "town": "義竹鄉",
+      "population": 15652
+    },
+    {
+      "code": "10013190",
+      "county": "屏東縣",
+      "town": "林邊鄉",
+      "population": 15601
+    },
+    {
+      "code": "10013140",
+      "county": "屏東縣",
+      "town": "竹田鄉",
+      "population": 15291
+    },
+    {
+      "code": "10008070",
+      "county": "南投縣",
+      "town": "鹿谷鄉",
+      "population": 15253
+    },
+    {
+      "code": "10008110",
+      "county": "南投縣",
+      "town": "水里鄉",
+      "population": 15232
+    },
+    {
+      "code": "10008130",
+      "county": "南投縣",
+      "town": "仁愛鄉",
+      "population": 15194
+    },
+    {
+      "code": "10008120",
+      "county": "南投縣",
+      "town": "信義鄉",
+      "population": 14749
+    },
+    {
+      "code": "10004100",
+      "county": "新竹縣",
+      "town": "寶山鄉",
+      "population": 14560
+    },
+    {
+      "code": "10005130",
+      "county": "苗栗縣",
+      "town": "三義鄉",
+      "population": 14294
+    },
+    {
+      "code": "10013180",
+      "county": "屏東縣",
+      "town": "崁頂鄉",
+      "population": 14272
+    },
+    {
+      "code": "10005070",
+      "county": "苗栗縣",
+      "town": "卓蘭鎮",
+      "population": 14239
+    },
+    {
+      "code": "10007240",
+      "county": "彰化縣",
+      "town": "大城鄉",
+      "population": 13948
+    },
+    {
+      "code": "10008090",
+      "county": "南投縣",
+      "town": "魚池鄉",
+      "population": 13926
+    },
+    {
+      "code": "10007250",
+      "county": "彰化縣",
+      "town": "竹塘鄉",
+      "population": 13873
+    },
+    {
+      "code": "66000200",
+      "county": "臺中市",
+      "town": "石岡區",
+      "population": 13514
+    },
+    {
+      "code": "64000270",
+      "county": "高雄市",
+      "town": "永安區",
+      "population": 13381
+    },
+    {
+      "code": "68000130",
+      "county": "桃園市",
+      "town": "復興區",
+      "population": 13287
+    },
+    {
+      "code": "10010110",
+      "county": "嘉義縣",
+      "town": "鹿草鄉",
+      "population": 13258
+    },
+    {
+      "code": "10007180",
+      "county": "彰化縣",
+      "town": "二水鄉",
+      "population": 13033
+    },
+    {
+      "code": "10009140",
+      "county": "雲林縣",
+      "town": "東勢鄉",
+      "population": 12725
+    },
+    {
+      "code": "10008080",
+      "county": "南投縣",
+      "town": "中寮鄉",
+      "population": 12720
+    },
+    {
+      "code": "10014020",
+      "county": "臺東縣",
+      "town": "成功鎮",
+      "population": 12585
+    },
+    {
+      "code": "67000230",
+      "county": "臺南市",
+      "town": "玉井區",
+      "population": 12487
+    },
+    {
+      "code": "10010060",
+      "county": "嘉義縣",
+      "town": "溪口鄉",
+      "population": 12421
+    },
+    {
+      "code": "64000350",
+      "county": "高雄市",
+      "town": "內門區",
+      "population": 12395
+    },
+    {
+      "code": "10013220",
+      "county": "屏東縣",
+      "town": "琉球鄉",
+      "population": 12070
+    },
+    {
+      "code": "10005080",
+      "county": "苗栗縣",
+      "town": "大湖鄉",
+      "population": 12037
+    },
+    {
+      "code": "10004080",
+      "county": "新竹縣",
+      "town": "橫山鄉",
+      "population": 11927
+    },
+    {
+      "code": "09020050",
+      "county": "金門縣",
+      "town": "烈嶼鄉",
+      "population": 11763
+    },
+    {
+      "code": "10015070",
+      "county": "花蓮縣",
+      "town": "光復鄉",
+      "population": 11550
+    },
+    {
+      "code": "10005150",
+      "county": "苗栗縣",
+      "town": "造橋鄉",
+      "population": 11462
+    },
+    {
+      "code": "10009150",
+      "county": "雲林縣",
+      "town": "褒忠鄉",
+      "population": 11385
+    },
+    {
+      "code": "64000320",
+      "county": "高雄市",
+      "town": "六龜區",
+      "population": 11009
+    },
+    {
+      "code": "10010160",
+      "county": "嘉義縣",
+      "town": "番路鄉",
+      "population": 10460
+    },
+    {
+      "code": "10013070",
+      "county": "屏東縣",
+      "town": "麟洛鄉",
+      "population": 10449
+    },
+    {
+      "code": "10014090",
+      "county": "臺東縣",
+      "town": "太麻里鄉",
+      "population": 10443
+    },
+    {
+      "code": "66000290",
+      "county": "臺中市",
+      "town": "和平區",
+      "population": 10382
+    },
+    {
+      "code": "64000340",
+      "county": "高雄市",
+      "town": "杉林區",
+      "population": 10345
+    },
+    {
+      "code": "10015090",
+      "county": "花蓮縣",
+      "town": "瑞穗鄉",
+      "population": 10307
+    },
+    {
+      "code": "65000260",
+      "county": "新北市",
+      "town": "貢寮區",
+      "population": 10195
+    },
+    {
+      "code": "10016030",
+      "county": "澎湖縣",
+      "town": "白沙鄉",
+      "population": 10155
+    },
+    {
+      "code": "10008050",
+      "county": "南投縣",
+      "town": "集集鎮",
+      "population": 10097
+    },
+    {
+      "code": "10015020",
+      "county": "花蓮縣",
+      "town": "鳳林鎮",
+      "population": 10037
+    },
+    {
+      "code": "65000220",
+      "county": "新北市",
+      "town": "石門區",
+      "population": 9828
+    },
+    {
+      "code": "10004120",
+      "county": "新竹縣",
+      "town": "尖石鄉",
+      "population": 9558
+    },
+    {
+      "code": "10013200",
+      "county": "屏東縣",
+      "town": "南州鄉",
+      "population": 9547
+    },
+    {
+      "code": "10015100",
+      "county": "花蓮縣",
+      "town": "富里鄉",
+      "population": 9318
+    },
+    {
+      "code": "10005120",
+      "county": "苗栗縣",
+      "town": "頭屋鄉",
+      "population": 9312
+    },
+    {
+      "code": "67000170",
+      "county": "臺南市",
+      "town": "北門區",
+      "population": 9281
+    },
+    {
+      "code": "10013150",
+      "county": "屏東縣",
+      "town": "新埤鄉",
+      "population": 8907
+    },
+    {
+      "code": "10005110",
+      "county": "苗栗縣",
+      "town": "南庄鄉",
+      "population": 8534
+    },
+    {
+      "code": "67000110",
+      "county": "臺南市",
+      "town": "大內區",
+      "population": 8311
+    },
+    {
+      "code": "67000240",
+      "county": "臺南市",
+      "town": "楠西區",
+      "population": 8220
+    },
+    {
+      "code": "10004090",
+      "county": "新竹縣",
+      "town": "北埔鄉",
+      "population": 8183
+    },
+    {
+      "code": "10016040",
+      "county": "澎湖縣",
+      "town": "西嶼鄉",
+      "population": 8107
+    },
+    {
+      "code": "10014070",
+      "county": "臺東縣",
+      "town": "東河鄉",
+      "population": 7728
+    },
+    {
+      "code": "10014030",
+      "county": "臺東縣",
+      "town": "關山鎮",
+      "population": 7662
+    },
+    {
+      "code": "10013260",
+      "county": "屏東縣",
+      "town": "三地門鄉",
+      "population": 7643
+    },
+    {
+      "code": "09007010",
+      "county": "連江縣",
+      "town": "南竿鄉",
+      "population": 7630
+    },
+    {
+      "code": "10013230",
+      "county": "屏東縣",
+      "town": "車城鄉",
+      "population": 7553
+    },
+    {
+      "code": "67000250",
+      "county": "臺南市",
+      "town": "南化區",
+      "population": 7441
+    },
+    {
+      "code": "10014060",
+      "county": "臺東縣",
+      "town": "池上鄉",
+      "population": 7409
+    },
+    {
+      "code": "65000250",
+      "county": "新北市",
+      "town": "雙溪區",
+      "population": 7323
+    },
+    {
+      "code": "10013300",
+      "county": "屏東縣",
+      "town": "來義鄉",
+      "population": 7274
+    },
+    {
+      "code": "10014050",
+      "county": "臺東縣",
+      "town": "鹿野鄉",
+      "population": 6946
+    },
+    {
+      "code": "10013240",
+      "county": "屏東縣",
+      "town": "滿州鄉",
+      "population": 6917
+    },
+    {
+      "code": "65000190",
+      "county": "新北市",
+      "town": "石碇區",
+      "population": 6825
+    },
+    {
+      "code": "67000220",
+      "county": "臺南市",
+      "town": "山上區",
+      "population": 6689
+    },
+    {
+      "code": "10013280",
+      "county": "屏東縣",
+      "town": "瑪家鄉",
+      "population": 6666
+    },
+    {
+      "code": "10014080",
+      "county": "臺東縣",
+      "town": "長濱鄉",
+      "population": 6347
+    },
+    {
+      "code": "10002120",
+      "county": "宜蘭縣",
+      "town": "南澳鄉",
+      "population": 6229
+    },
+    {
+      "code": "65000290",
+      "county": "新北市",
+      "town": "烏來區",
+      "population": 6133
+    },
+    {
+      "code": "10015120",
+      "county": "花蓮縣",
+      "town": "萬榮鄉",
+      "population": 6106
+    },
+    {
+      "code": "65000200",
+      "county": "新北市",
+      "town": "坪林區",
+      "population": 6038
+    },
+    {
+      "code": "10002110",
+      "county": "宜蘭縣",
+      "town": "大同鄉",
+      "population": 6033
+    },
+    {
+      "code": "64000220",
+      "county": "高雄市",
+      "town": "田寮區",
+      "population": 5977
+    },
+    {
+      "code": "10005140",
+      "county": "苗栗縣",
+      "town": "西湖鄉",
+      "population": 5810
+    },
+    {
+      "code": "10015130",
+      "county": "花蓮縣",
+      "town": "卓溪鄉",
+      "population": 5800
+    },
+    {
+      "code": "10005160",
+      "county": "苗栗縣",
+      "town": "三灣鄉",
+      "population": 5650
+    },
+    {
+      "code": "10005180",
+      "county": "苗栗縣",
+      "town": "泰安鄉",
+      "population": 5419
+    },
+    {
+      "code": "10016050",
+      "county": "澎湖縣",
+      "town": "望安鄉",
+      "population": 5401
+    },
+    {
+      "code": "10014100",
+      "county": "臺東縣",
+      "town": "大武鄉",
+      "population": 5280
+    },
+    {
+      "code": "10014160",
+      "county": "臺東縣",
+      "town": "蘭嶼鄉",
+      "population": 5204
+    },
+    {
+      "code": "10013290",
+      "county": "屏東縣",
+      "town": "泰武鄉",
+      "population": 5198
+    },
+    {
+      "code": "64000330",
+      "county": "高雄市",
+      "town": "甲仙區",
+      "population": 5172
+    },
+    {
+      "code": "10010180",
+      "county": "嘉義縣",
+      "town": "阿里山鄉",
+      "population": 5136
+    },
+    {
+      "code": "10013250",
+      "county": "屏東縣",
+      "town": "枋山鄉",
+      "population": 4922
+    },
+    {
+      "code": "10004110",
+      "county": "新竹縣",
+      "town": "峨眉鄉",
+      "population": 4883
+    },
+    {
+      "code": "10013310",
+      "county": "屏東縣",
+      "town": "春日鄉",
+      "population": 4871
+    },
+    {
+      "code": "10013320",
+      "county": "屏東縣",
+      "town": "獅子鄉",
+      "population": 4820
+    },
+    {
+      "code": "10013330",
+      "county": "屏東縣",
+      "town": "牡丹鄉",
+      "population": 4709
+    },
+    {
+      "code": "10004130",
+      "county": "新竹縣",
+      "town": "五峰鄉",
+      "population": 4398
+    },
+    {
+      "code": "10014110",
+      "county": "臺東縣",
+      "town": "綠島鄉",
+      "population": 4315
+    },
+    {
+      "code": "10014120",
+      "county": "臺東縣",
+      "town": "海端鄉",
+      "population": 4306
+    },
+    {
+      "code": "64000370",
+      "county": "高雄市",
+      "town": "桃源區",
+      "population": 4155
+    },
+    {
+      "code": "10010170",
+      "county": "嘉義縣",
+      "town": "大埔鄉",
+      "population": 4110
+    },
+    {
+      "code": "10015080",
+      "county": "花蓮縣",
+      "town": "豐濱鄉",
+      "population": 4035
+    },
+    {
+      "code": "10016060",
+      "county": "澎湖縣",
+      "town": "七美鄉",
+      "population": 4027
+    },
+    {
+      "code": "67000260",
+      "county": "臺南市",
+      "town": "左鎮區",
+      "population": 4025
+    },
+    {
+      "code": "10005170",
+      "county": "苗栗縣",
+      "town": "獅潭鄉",
+      "population": 3883
+    },
+    {
+      "code": "65000240",
+      "county": "新北市",
+      "town": "平溪區",
+      "population": 3845
+    },
+    {
+      "code": "10014140",
+      "county": "臺東縣",
+      "town": "金峰鄉",
+      "population": 3694
+    },
+    {
+      "code": "10014130",
+      "county": "臺東縣",
+      "town": "延平鄉",
+      "population": 3619
+    },
+    {
+      "code": "10014150",
+      "county": "臺東縣",
+      "town": "達仁鄉",
+      "population": 3506
+    },
+    {
+      "code": "10013270",
+      "county": "屏東縣",
+      "town": "霧臺鄉",
+      "population": 3164
+    },
+    {
+      "code": "67000300",
+      "county": "臺南市",
+      "town": "龍崎區",
+      "population": 3140
+    },
+    {
+      "code": "64000380",
+      "county": "高雄市",
+      "town": "那瑪夏區",
+      "population": 3087
+    },
+    {
+      "code": "09007020",
+      "county": "連江縣",
+      "town": "北竿鄉",
+      "population": 2890
+    },
+    {
+      "code": "64000360",
+      "county": "高雄市",
+      "town": "茂林區",
+      "population": 1893
+    },
+    {
+      "code": "09007030",
+      "county": "連江縣",
+      "town": "莒光鄉",
+      "population": 1584
+    },
+    {
+      "code": "09007040",
+      "county": "連江縣",
+      "town": "東引鄉",
+      "population": 1523
+    },
+    {
+      "code": "09020060",
+      "county": "金門縣",
+      "town": "烏坵鄉",
+      "population": 593
+    }
+  ]
+}
