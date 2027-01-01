@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-61JT1LW9PW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-61JT1LW9PW', { 'anonymize_ip': true });
+  </script>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>台61線西濱快速公路大挑戰｜台灣大挑戰</title>
+<link rel="canonical" href="https://cchsu.tw/projects/expressway61/">
+<link rel="icon" type="image/png" href="https://cchsu.tw/projects/img/logo.png">
+<meta name="description" content="從淡水到十份，台61線西部濱海快速公路沿線的交流道、平交匝道、端點和休息站，你記得幾個？輸入名稱，在地圖上解鎖 79 個地點，交卷後查看成績和解答。" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="台灣大挑戰" />
+<meta property="og:title" content="台61線西濱快速公路大挑戰｜台灣大挑戰" />
+<meta property="og:description" content="從淡水到十份，台61線西部濱海快速公路沿線的交流道、平交匝道、端點和休息站，你記得幾個？輸入名稱，在地圖上解鎖 79 個地點，交卷後查看成績和解答。" />
+<meta property="og:image" content="https://cchsu.tw/projects/expressway61/img/og-image.webp" />
+<meta property="og:image:type" content="image/webp" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="628" />
+<meta property="og:image:alt" content="台61線西部濱海快速公路路線圖，挑戰列出沿線交流道和休息站。" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:url" content="https://cchsu.tw/projects/expressway61/" />
+<meta property="og:locale" content="zh_TW" />
+
+<link rel="stylesheet" href="/projects/quiz/quiz.css" />
+<script type="module" src="/projects/banner.js"></script>
+</head>
+<body>
+<script type="module">
+import { mountQuiz } from '/projects/quiz/quiz.js';
+
+mountQuiz({
+  id: 'expressway61',
+  data: 'data.json',
+  heading: '西濱快速公路沿路你記得多少？',
+  shareTitle: '西濱快速公路大挑戰',
+  hashtag: '#西濱快大挑戰 沿路全部記看看',
+  hint: '輸入交流道（例：林口，注意有些有分一二三）、端點（例：淡水端）、平交匝道（例：大山）或休息站（須加「休息站」），不含平交路口。',
+  footer: '路線示意圖｜虛線表示新竹段（72–76 公里）經台15線銜接',
+  label: { zh:7, en:0 },
+  layout: { mode:'island', pad:120, height:1900, northToSouth:true, minSep:12 },
+  aliases: {
+    '日落大道休憩站': 'xinpurest',
+    '新埔日落大道休憩站': 'xinpurest',
+    '新埔休憩站': 'xinpurest',
+    '淡水': 'tamsuiend',
+  },
+  stationAliases(s) {
+    if (s.type !== 'ic') return [];
+    const numbered = s.zh.replace(/[一二三]$/, ch => '一二三'.indexOf(ch) + 1);
+    const names = numbered === s.zh ? [s.zh] : [s.zh, numbered];
+    const variants = names.flatMap(name => [name, name + '交流道']);
+    for (const branch of s.branches || []) {
+      variants.push(s.exitNo + branch);
+      for (const name of names) {
+        variants.push(name + branch, name + branch + '交流道', name + '交流道' + branch);
+      }
+    }
+    return variants;
+  },
+  ranks: [
+    {min:95, title:'西濱之子',     quip:''},
+    {min:90, title:'西濱大師',   quip:''},
+    {min:80, title:'西濱中師',   quip:''},
+    {min:70, title:'西濱小師',     quip:''},
+    {min:60, title:'西濱達人',     quip:''},
+    {min:50, title:'西濱塞車',     quip:''},
+    {min:40, title:'週末駕駛',     quip:''},
+    {min:30, title:'休息站常客',   quip:''},
+    {min:20, title:'副駕駛座',     quip:''},
+    {min:10, title:'西濱路人丙',   quip:''},
+    {min:1,  title:'西濱路人乙',   quip:''},
+    {min:0,  title:'西濱路人甲',   quip:'建議再玩一次'},
+  ],
+});
+</script>
+</body>
+</html>

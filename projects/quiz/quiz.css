@@ -185,6 +185,8 @@ button.primary:hover{ filter:brightness(1.1); }
 .found-item .zh{ color:var(--muted); font-family:"PingFang TC","Noto Sans TC",sans-serif; font-size:12px; }
 .found-item.reveal{ opacity:.55; }
 .found-item .fi-name{ display:flex; align-items:center; gap:6px; }
+.found-item:has(.fi-detail){ flex-wrap:wrap; row-gap:2px; }
+.found-item .fi-detail{ flex-basis:100%; color:var(--muted); font-size:12px; }
 .line-badge{
   width:16px; height:16px; border-radius:50%; flex-shrink:0;
   display:inline-flex; align-items:center; justify-content:center;

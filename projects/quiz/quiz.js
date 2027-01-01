@@ -17,9 +17,10 @@ export const GAMES = [
   { id:'tra-east',   path:'/projects/tra-east/',       short:'台鐵東部', title:'台鐵東部', accent:'#0b4f9e' },
   { id:'freeway', path:'/projects/freeway/',    short:'國道一號',   title:'國道一號',     accent:'#00703C' },
   { id:'freeway3', path:'/projects/freeway3/',    short:'國道三號',   title:'國道三號',     accent:'#00703C' },
+  { id:'expressway61', path:'/projects/expressway61/',    short:'西濱',   title:'西濱',     accent:'#990000' },
   { id:'taiwan-grid',   path:'/projects/taiwan-grid/',       short:'台灣九宮格',       title:'台灣九宮格',         accent:'#0f766e' },
   { id:'taipei-cities', path:'/projects/taipei-cities/',     short:'全台區',   title:'全台行政區',     accent:'#7c3aed' },
-  { id:'japan-prefectures', path:'/projects/japan-prefectures/', short:'日本都道府縣', title:'日本都道府縣挑戰', accent:'#BC002D' },
+  { id:'japan-prefectures', path:'/projects/japan-prefectures/', short:'日本都道府縣', title:'日本都道府縣', accent:'#BC002D' },
   { id:'north-vs-south', path:'/projects/north-vs-south/',     short:'戰南北',   title:'戰南北',     accent:'#7c3aed' },
   { id:'who-is-older', path:'/projects/who-is-older/',    short:'博愛座',   title:'博愛座',     accent:'#0f766e' },
   { id:'draw-taiwan', path:'/projects/draw-taiwan/',     short:'畫台灣',   title:'畫台灣',     accent:'#ea580c' },
@@ -110,6 +111,51 @@ function declutter(stations, minSep, spring = 0.04, iterations = 260){
   }
 }
 
+// On a north-to-south road, free movement can swap neighbouring exits and
+// fold the line back across fixed crossings. Space the entire path in order.
+function spaceRoad(path, minSep){
+  const gap = s => s.type === 'grade_crossing' ? 1 : minSep;
+  path.forEach((s,i)=>{
+    // Off-road facilities share the main line on the schematic.
+    if(s.type === 'rest' && i && i+1 < path.length){
+      s.x = (path[i-1].x + path[i+1].x)/2;
+      s.y = (path[i-1].y + path[i+1].y)/2;
+    }
+  });
+  for(let pass=0; pass<300; pass++){
+    let largest = 0;
+    for(let i=1; i<path.length; i++){
+      const a = path[i-1], b = path[i];
+      const push = ((gap(a)+gap(b))/2 - (b.y-a.y))/2;
+      if(push <= 0) continue;
+      a.y -= push;
+      b.y += push;
+      largest = Math.max(largest, push);
+    }
+    if(largest < 0.01) break;
+  }
+  // Keep hidden crossings on the segment between their visible neighbours.
+  let start = 0;
+  path.forEach((s,i)=>{
+    if(s.type === 'grade_crossing') return;
+    const a = path[start];
+    for(let j=start+1; j<i; j++){
+      path[j].x = a.x + (s.x-a.x)*(path[j].y-a.y)/(s.y-a.y);
+    }
+    start = i;
+  });
+  // Place text outside the bend even where the road runs almost east-west.
+  let right = true;
+  path.filter(s=>s.type !== 'grade_crossing').forEach((s,i,road)=>{
+    if(s.skip) return;
+    const neighbour = road[i + (right ? -1 : 1)] || s;
+    const reach = 11/Math.max(11, Math.abs(neighbour.y-s.y));
+    const bend = (neighbour.x-s.x)*reach;
+    s.labelOffset = right ? Math.max(0,bend)+9 : Math.min(0,bend)-9;
+    right = !right;
+  });
+}
+
 // ---------------------------------------------------------------------- DOM
 function buildLayout(cfg){
   document.body.innerHTML = `
@@ -153,7 +199,6 @@ function buildLayout(cfg){
     <div class="hint">${cfg.hint}<br>想不出來了就按「交卷」看成績單</div>
 
     <div style="display:flex; gap:8px;">
-      <button id="revealBtn" style="flex:1;">公布解答</button>
       <button id="submitBtn" class="primary" style="flex:1;">交卷</button>
     </div>
 
@@ -312,7 +357,11 @@ function run(cfg, DATA){
     s.x = x; s.y = y;
     byId[s.id] = s;
   });
-  declutter(stations, layout.minSep, layout.spring);
+  if(layout.northToSouth){
+    spaceRoad(Object.values(lines).flat().map(id=>byId[id]), layout.minSep);
+  } else {
+    declutter(stations, layout.minSep, layout.spring);
+  }
 
   // ---- island background ----
   if(layout.mode === 'island' && DATA.outline){
@@ -344,6 +393,7 @@ function run(cfg, DATA){
   stations.forEach(s=>{
     addAlias(s.en, s.id);
     addAlias(s.zh, s.id);
+    for(const alias of cfg.stationAliases?.(s) || []) addAlias(alias, s.id);
     addAlias(s.zh+'車站', s.id);
     s.en.split('/').forEach(part=>addAlias(part, s.id));
     addAlias(s.en.replace(/\./g,''), s.id);
@@ -355,6 +405,16 @@ function run(cfg, DATA){
 
   // ---- draw lines ----
   const linesLayer = document.getElementById('linesLayer');
+  // Draw connectors separately so their endpoints are spaced only once.
+  for(const [from, to] of DATA.dashedLinks || []){
+    const a = byId[from], b = byId[to];
+    linesLayer.appendChild(el('line', {
+      x1:a.x, y1:a.y, x2:b.x, y2:b.y,
+      stroke:lineMeta[a.lines[0]].color, 'stroke-width':2.5,
+      pathLength:5, 'stroke-dasharray':'1 1', 'stroke-dashoffset':1,
+      opacity:0.85,
+    }));
+  }
   Object.keys(lines).forEach(key=>{
     const meta = lineMeta[key.split('_')[0]];
     linesLayer.appendChild(el('polyline', {
@@ -410,7 +470,11 @@ function run(cfg, DATA){
   // cluster on the map; shorten to "<place>平" there (guessing/found-list still
   // use the full s.zh).
   const shortZh = s => s.zh.endsWith('平交匝道') ? s.zh.slice(0, -3) : s.zh;
-  const labelZh = s => (s.km != null ? s.km+' '+shortZh(s) : shortZh(s));
+  const labelEn = s => s.type === 'grade_ramp' ? s.en.replace(/ Grade Ramp$/, '') : s.en;
+  const labelZh = s => {
+    const marker = s.exitNo ?? s.km;
+    return marker == null ? shortZh(s) : marker+' '+shortZh(s);
+  };
   const boxesOverlap = (a,b,pad) =>
     !(a.x2+pad < b.x1 || b.x2+pad < a.x1 || a.y2+pad < b.y1 || b.y2+pad < a.y1);
 
@@ -446,7 +510,7 @@ function run(cfg, DATA){
     const dx = c.dx*scaleUp;
     const dyZh = c.dyZh<0 ? c.dyZh*scaleUp : (c.dyZh===0 ? 0 : c.dyZh + ring*5.5);
     const dyEn = c.dyEn<0 ? c.dyEn*scaleUp : (c.dyEn===0 ? 0 : c.dyEn + ring*5.5);
-    const maxW = Math.max(textWidth(labelZh(s), LBL_ZH), textWidth(s.en, LBL_EN));
+    const maxW = Math.max(textWidth(labelZh(s), LBL_ZH), textWidth(labelEn(s), LBL_EN));
     const x = s.x + dx;
     let x1, x2;
     if(c.anchor==='start'){ x1=x; x2=x+maxW; }
@@ -461,6 +525,9 @@ function run(cfg, DATA){
   }
 
   function placeLabel(s){
+    if(s.labelOffset != null){
+      return {dx:s.labelOffset, dyZh:LBL_EN > 0 ? -2 : LBL_ZH*0.35, dyEn:8.5, anchor:s.labelOffset > 0 ? 'start' : 'end'};
+    }
     for(let ring=0; ring<RINGS; ring++){
       for(const c of CANDIDATES){
         const box = computeBox(s, c, ring);
@@ -481,9 +548,9 @@ function run(cfg, DATA){
     if(muted) zh.setAttribute('fill', '#9098a3');
     zh.textContent = labelZh(s);
     g.appendChild(zh);
-    if(!muted){
+    if(!muted && LBL_EN > 0){
       const en = el('text', {x:s.x+box.dx, y:s.y+box.dyEn, 'text-anchor':box.anchor, class:'station-label en'});
-      en.textContent = s.en;
+      en.textContent = labelEn(s);
       g.appendChild(en);
     }
     labelsLayer.appendChild(g);
@@ -508,7 +575,7 @@ function run(cfg, DATA){
   }
 
   let submitted = false;
-  let finalScore = null; // frozen at 交卷 or 公布解答, whichever comes first
+  let finalScore = null; // frozen at 交卷
   let scoreSaved = false; // prevent duplicate score entries
 
   // Closing the game: no more guessing, and 交卷 turns into 看成績單.
@@ -524,11 +591,8 @@ function run(cfg, DATA){
     feedback.className = 'feedback ok';
   }
 
-  // 公布解答 fills the map in, so the score has to be frozen *before* that —
-  // otherwise 交卷 afterwards reads the revealed stations back as 100%.
   function revealAllRemaining(){
-    if(!finalScore) finalScore = snapshotScore();
-    endGame();
+    if(!submitted) return;
     stations.forEach(s=>{
       if(found.has(s.id)) return;
       found.add(s.id);
@@ -575,6 +639,12 @@ function run(cfg, DATA){
         '<span class="line-tip">'+lm.name+'</span></span>';
     }).join('');
     row.innerHTML = '<span class="fi-name">'+badges+s.zh+'</span><span class="zh">'+s.en+'</span>';
+    if(s.detail || s.exitNo != null){
+      const detail = document.createElement('small');
+      detail.className = 'fi-detail';
+      detail.textContent = [s.km != null && s.km+' km', s.detail].filter(Boolean).join(' · ');
+      row.appendChild(detail);
+    }
     foundItemsEl.prepend(row);
   }
 
@@ -607,16 +677,11 @@ function run(cfg, DATA){
     input.focus();
   });
 
-  document.getElementById('revealBtn').addEventListener('click', ()=>{
-    if(confirm('公布所有還沒解鎖的車站？成績會以目前的進度結算，之後不能再作答。')) revealAllRemaining();
-  });
-
   // ---- 交卷 / report card ----
   // Ranks are checked top-down; the first threshold the score clears wins.
   const rankFor = pct => cfg.ranks.find(r=>pct>=r.min) || cfg.ranks[cfg.ranks.length-1];
   const overlay = document.getElementById('reportOverlay');
   function showReport(){
-    if(!finalScore) finalScore = snapshotScore();
     const pctNum = finalScore.count/stations.length*100;
     const rank = rankFor(pctNum);
     const d = new Date();
