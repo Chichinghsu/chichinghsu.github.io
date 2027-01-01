@@ -10,249 +10,332 @@
 </script>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>台灣大挑戰 | 台灣大挑戰</title>
-<link rel="icon" type="image/x-icon" href="https://cchsu.tw/projects/img/logo.png">
-<meta name="description" content="台灣大挑戰：捷運、國道、台鐵、九宮格。純靠記憶，你能填滿幾個？" />
+<title>台灣大挑戰｜捷運挑戰、368 鄉鎮市區與每日挑戰</title>
+<link rel="canonical" href="https://cchsu.tw/projects/">
+<link rel="icon" type="image/png" href="https://cchsu.tw/projects/img/logo.png">
+<meta name="description" content="雙北捷運站名你記得幾個？全台 368 個鄉鎮市區，你能寫出多少？還有日本都道府縣、名人年齡挑戰和每日數據挑戰。免費、無廣告，打開網頁就能玩！" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="台灣大挑戰" />
-<meta property="og:title" content="台灣大挑戰 | 台灣大挑戰" />
-<meta property="og:description" content="台灣大挑戰：捷運、國道、台鐵、九宮格。你能想起幾個？" />
+<meta property="og:title" content="台灣大挑戰｜捷運挑戰、368 鄉鎮市區與每日挑戰" />
+<meta property="og:description" content="雙北捷運站名你記得幾個？全台 368 個鄉鎮市區，你能寫出多少？還有日本都道府縣、名人年齡挑戰和每日數據挑戰。免費、無廣告，打開網頁就能玩！" />
 <meta property="og:image" content="https://cchsu.tw/projects/img/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="台灣大挑戰｜你記得所有捷運車站嗎？你記得全台 368 鄉鎮嗎？等你來挑戰！" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta property="og:url" content="https://cchsu.tw/projects/" />
 <meta property="og:locale" content="zh_TW" />
 
+<noscript><style>#random, .hero + section, .filters{display:none}
+.gallery .game-row{display:block;padding:16px 0}</style></noscript>
 <style>
-/* Palette lifted from the 台灣大挑戰 logo: navy field, and the four transport
-   accents (blue rail / green road / yellow HSR / red pin) reused as the card
-   category colours so a row is recognisable before you read its title.
-   Cards are flat single-colour blocks — no gradients, no hover states. */
-:root{
-  --navy:#0d2350;
-  --navy-deep:#081737;
-  --blue:#1a6fd4;
-  --green:#00a05a;
-  --yellow:#f5b800;
-  --red:#e8312f;
-  --ink:#f4f7fb;
-  --muted:#9db0cd;
-  --nav-h:56px;
+:root{--ink:#192e42;--paper:#faf8f2;--red:#c83d24;--control-radius:9px;--line:#192e4230}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "PingFang TC","Microsoft JhengHei",sans-serif}
+header,main>section:not(.hero),.hero>div,footer{width:min(1180px,90%);margin-inline:auto}
+a,button{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;background:none;border:none;padding:0}
+a:focus-visible,button:focus-visible{outline:3px solid #1467c3;outline-offset:5px}
+header,nav,.actions,.heading,.filters,footer,.brand{display:flex;align-items:center;gap:24px}
+header{justify-content:space-between;padding:21px 0;border-bottom:1.5px solid}
+.brand{gap:10px;font-size:21px;letter-spacing:.05em}
+.brand img{border-radius:50%}
+nav,.brand,.actions,.filters{font-weight:800}
+nav a:hover,footer a:hover,.about a:hover{color:var(--red)}
+.filters button,.actions>*{border-radius:var(--control-radius);transition:background-color .2s,color .2s,border-color .2s}
+.filters button{border:1px solid #192e4270}
+.actions a:hover,.filters button[aria-pressed=true]:hover{background:#315373;color:white}
+.hero{position:relative;isolation:isolate;text-align:center;padding:clamp(38px,5vw,70px) 0}
+.hero::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:url("img/hero.webp") center/contain no-repeat;
+ opacity:.32;
 }
-*{box-sizing:border-box;}
-html,body{margin:0;padding:0;}
-body{
-  /* Navy field with a soft bloom behind the nav, so the top isn't flat. */
-  background:
-    radial-gradient(120% 60% at 50% -10%, #16305f 0%, transparent 60%),
-    var(--navy-deep);
-  background-attachment:fixed;
-  color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-  -webkit-font-smoothing:antialiased;
-  line-height:1.5;
+@media(max-width:700px){
+ .hero::before{
+  background-position:right center;
+  background-size:auto 100%;
+  mask-image:linear-gradient(90deg,transparent 10%,#0006 52%,black 95%);
+  opacity:.27;
+ }
 }
-a{color:inherit;text-decoration:none;}
-
-/* ---- background: the island itself ----
-   Fixed behind everything, bleeding off the top and bottom of the viewport, so
-   scrolling the cards reads as travelling down the island. The faint lat/lon
-   graticule gives the empty navy some structure. */
-.bg{
-  position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;
-  background:
-    repeating-linear-gradient(to right, rgba(255,255,255,.022) 0 1px, transparent 1px 68px),
-    repeating-linear-gradient(to bottom, rgba(255,255,255,.022) 0 1px, transparent 1px 68px);
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:950;line-height:1.2}
+h1{font-size:clamp(50px,7.9vw,104px);letter-spacing:-.055em;-webkit-text-stroke:.02em;margin:16px 0 20px}
+.english,.number{font:800 13px/1.4 "Courier New",monospace;letter-spacing:.12em;color:var(--red)}
+.hero .english{font-size:15px}
+.hero p{font-size:clamp(19px,1.9vw,26px);font-weight:700;letter-spacing:.06em}
+.actions{justify-content:center;margin-top:30px;gap:16px}
+.actions>*{display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 20px}
+.actions a{background:var(--ink);color:white}
+.actions button{padding-inline:8px}
+.actions button:hover{color:var(--red)}
+.heading{gap:15px;margin-bottom:28px}
+.heading:after{content:"";height:1px;background:var(--ink);flex:1}
+h2{font-size:clamp(26px,3vw,38px);letter-spacing:.04em}
+section+section{margin-top:80px}
+.hero+section{margin-top:12px}
+.game-row[hidden]{display:none}
+.game-row{display:grid;grid-template-columns:34% 1fr auto;align-items:center;gap:18px;padding:20px 0;border-bottom:1px solid #192e4255}
+.gallery .game-row{grid-template-columns:4.5rem 30% 1fr auto}
+.game-row:hover,.game-row:focus-visible{color:var(--red)}
+.game-row h3{font-size:clamp(21px,2.2vw,26px)}
+.game-row p{color:#405160}
+.go{white-space:nowrap}
+.go:after{content:" ↗"}
+.go,.about a,.back-top{border-bottom:2px solid currentColor;font-weight:800}
+.back-top{display:block;width:fit-content;margin:24px 0 0 auto}
+.back-top:hover{color:var(--red)}
+.number{color:#516b78;white-space:nowrap}
+.badge{display:inline-block;vertical-align:middle;margin-left:10px;background:var(--red);color:white;font:bold 12px monospace;border-radius:24px;padding:4px 9px}
+.filters{gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{padding:7px 16px}
+.filters button[aria-pressed=true]{color:white;background:var(--ink)}
+.filters button:hover{border-color:var(--ink);background:#192e420a}
+.about,footer{font-size:14px}
+.about{border-block:1px solid;padding:40px 0}
+.about h2{margin:8px 0 24px}
+.about .more-about h2{font-size:20px;margin:32px 0 4px}
+.about p{max-width:34em;margin:12px 0}
+.about a{display:inline-block;margin:10px 20px 0 0}
+@media(min-width:761px){
+ .about-columns{display:grid;grid-template-columns:55% 1fr}
+ .about-columns>div>p,.about .more-about h2{margin-top:0}
+ .more-about{border-left:1px solid var(--line);padding-left:clamp(24px,4vw,48px)}
 }
-.bg-tw{
-  position:absolute; top:-6vh; right:-4vw; height:112vh; width:auto;
-  filter:drop-shadow(0 0 44px rgba(0,160,90,.35));
+footer{justify-content:space-between;align-items:flex-start;color:#405160;padding:28px 0}
+footer p+p{margin-top:8px}
+footer a{white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){
+ footer{flex-direction:column;gap:14px}
+ footer>a{align-self:flex-end}
 }
-/* A second, offset copy of the same outline — a hard "sticker" shadow that
-   keeps the shape legible where it overlaps the cards. */
-.bg-tw.ghost{
-  right:-6vw; top:-4vh;
-  filter:none; opacity:.5;
+@media(max-width:960px){
+ .game-row,.gallery .game-row{grid-template-columns:1fr auto;gap:8px 12px}
+ .game-row p{grid-column:1/-1;grid-row:2}
+ .gallery .number{grid-column:1/-1}
+ .gallery .game-row p{grid-row:3}
+ .game-row h3{font-size:21px}
+ .game-row p,.go{font-size:14px}
+ .actions>*{padding:10px 14px}
 }
-body > .nav, body > .hero, body > main, body > footer{position:relative; z-index:1;}
-
-@media (max-width:700px){
-  /* On a phone the island would sit right under the cards, so push it out to
-     the edge and shrink it into a watermark. */
-  .bg-tw{height:88vh; top:auto; bottom:-8vh; right:-22vw;}
-  .bg-tw.ghost{display:none;}
+@media(max-width:760px){
+ header{padding:15px 0}
+ nav,header{gap:12px;font-size:14px}
+ .brand{font-size:17px;gap:6px}
+ .brand img{width:32px;height:32px}
+ h1{font-size:min(16vw,80px);margin:10px 0}
+ .hero p{font-size:clamp(14px,4vw,19px)}
+ .actions{margin-top:20px;font-size:14px;gap:12px}
+ .actions>*{gap:6px;padding:10px 12px}
+ section+section{margin-top:52px}
+ .heading{gap:10px;margin-bottom:20px}
+ .filters{gap:8px}
+ .filters button{padding:7px 12px;font-size:14px}
+ .about{padding:34px 0}
 }
-
-/* ---- hero ---- */
-.hero{padding:30px 18px 4px; text-align:center;}
-.hero h1{font-size:clamp(21px,5.6vw,30px); margin:0 0 8px; font-weight:800; letter-spacing:.05em;}
-.hero p{margin:0 auto; max-width:32em; color:var(--ink); font-size:14.5px;}
-
-/* ---- rows ---- */
-main{max-width:1100px; margin:0 auto; padding:4px 14px 52px;}
-.row{margin:28px 0 0;}
-.row-head{display:flex; align-items:center; gap:9px; margin:0 2px 11px;}
-.row-head h2{font-size:16px; margin:0; font-weight:800; letter-spacing:.04em;}
-.row-head .bar{width:5px; height:18px; border-radius:2px; background:var(--rc);}
-.row-head .count{font-size:12px; color:var(--muted);}
-
-.cards{display:grid; gap:12px; grid-template-columns:repeat(auto-fill, minmax(228px,1fr));}
-
-/* Translucent HUD panel: the row colour only tints the glass and lights the
-   edges, so weight comes from the outline and the grid, not a colour fill. */
-.card{
-  position:relative; display:flex; flex-direction:column; justify-content:flex-end;
-  min-height:132px; padding:14px;
-  color:#eef3fa;
-  border:1px solid color-mix(in srgb, var(--rc) 55%, transparent);
-  border-radius:10px;
-  background:
-    rgba(10,26,56,.55);
-  -webkit-backdrop-filter:blur(6px);
-  backdrop-filter:blur(6px);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--rc) 45%, transparent),
-    0 0 0 1px rgba(0,0,0,.35),
-    0 8px 22px rgba(0,0,0,.35);
-  overflow:hidden;
-  isolation:isolate;
+@media(max-width:430px){
+ header{flex-direction:column}
+ nav{width:100%;justify-content:space-evenly}
 }
-/* Faint circuit grid + a colour bloom in the corner. Both sit behind content. */
-.card::before{
-  content:""; position:absolute; inset:0; z-index:-1;
-  background:rgba(10,26,56,.55);
+@media(max-width:430px){
+ .gallery .game-row h3{grid-column:1/-1;font-size:19px}
+ .gallery .number{grid-column:1}
+ .gallery .go{grid-column:2;grid-row:1}
+ .featured h3{font-size:18px}
 }
-/* Bracket in the top-left corner — the HUD tell. */
-.card::after{
-  content:""; position:absolute; top:9px; left:9px; width:13px; height:13px;
-  border-top:2px solid var(--rc); border-left:2px solid var(--rc);
-  border-top-left-radius:3px; opacity:.9;
-}
-.card .glyph{
-  position:absolute; top:9px; right:11px;
-  font-size:28px; line-height:1; opacity:.5;
-}
-.card h3{margin:26px 0 5px; font-size:17px; font-weight:800; letter-spacing:.02em;}
-.card p{margin:0; font-size:13px; line-height:1.45; color:--ink;}
-.card .go{
-  margin-top:10px; font-size:11px; font-weight:800; letter-spacing:.12em;
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  color:var(--rc);
-  filter:brightness(1.35);
-}
-.card .badge{
-  position:absolute; top:10px; left:28px;
-  font-size:10px; font-weight:800; letter-spacing:.14em;
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  padding:2px 6px; border-radius:3px;
-  border:1px solid color-mix(in srgb, var(--rc) 70%, transparent);
-  background:color-mix(in srgb, var(--rc) 22%, transparent);
-  color:#fff;
-}
-.card:active{border-color:var(--rc);}
-.card:focus-visible{outline:2px solid #fff; outline-offset:2px;}
-
-footer{text-align:center; padding:0 20px 40px; color:var(--muted); font-size:13px;}
-footer a{text-decoration:underline; text-underline-offset:3px;}
-
-@media (max-width:560px){
-  .nav .brand b{display:none;}
-  .cards{grid-template-columns:repeat(2,1fr); gap:10px;}
-  .card{min-height:114px; padding:12px;}
-  .card h3{font-size:15px;}
-  .card p{font-size:12px;}
-  .card .glyph{font-size:24px;}
-}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body>
-
-<div class="bg" aria-hidden="true">
-  <svg class="bg-tw ghost" viewBox="0 0 528.4 1000" preserveAspectRatio="xMidYMid meet" focusable="false">
-    <path d="M501.4 99.7 L482.2 122.9 L479.2 127.9 L476.7 134.7 L475.2 142.5 L474.6 150.3 L474.9 157.9 L478.3 173.7 L478.1 177.8 L476.6 181.8 L476.9 190.1 L480.4 196.5 L487.1 200.6 L494.9 202.0 L491.6 203.5 L488.4 203.9 L485.8 204.7 L486.5 211.2 L487.9 217.8 L487.1 223.6 L480.9 227.1 L480.5 229.6 L481.3 232.6 L483.0 235.4 L483.6 238.3 L481.0 240.7 L474.6 244.4 L467.4 252.7 L467.1 255.9 L467.6 263.0 L466.4 265.8 L465.1 268.1 L464.3 271.4 L463.7 277.9 L462.1 280.9 L462.7 284.0 L464.5 286.5 L465.4 289.2 L464.0 291.6 L458.0 297.4 L451.5 306.3 L446.8 310.1 L446.0 314.3 L438.3 321.0 L435.7 323.5 L432.8 329.7 L429.9 342.2 L422.2 353.3 L420.7 357.8 L420.9 362.7 L422.7 368.1 L424.3 370.3 L426.5 372.8 L426.6 376.1 L425.5 379.9 L421.7 385.7 L420.9 389.3 L420.5 395.9 L417.2 412.6 L410.7 430.2 L402.4 471.4 L397.5 481.5 L386.1 547.5 L381.4 574.8 L379.1 579.8 L371.8 589.5 L369.1 594.6 L367.0 600.9 L365.5 612.7 L365.6 623.2 L364.6 633.2 L359.6 643.5 L357.5 645.7 L352.5 649.3 L350.4 651.6 L349.3 653.9 L347.6 659.9 L342.6 668.6 L339.6 682.2 L337.4 688.2 L326.8 703.6 L325.5 706.4 L311.2 718.6 L307.8 722.5 L307.4 725.3 L308.0 731.8 L307.8 734.7 L306.6 738.0 L304.4 741.6 L299.5 747.9 L294.6 752.5 L278.1 763.7 L266.9 776.0 L264.2 777.4 L262.0 780.3 L256.7 794.2 L254.0 799.4 L245.7 809.9 L242.4 816.1 L240.4 828.8 L235.5 846.3 L225.7 863.6 L224.3 869.5 L222.5 886.3 L222.8 901.5 L223.7 955.3 L222.1 962.9 L219.5 969.2 L216.0 971.7 L211.9 975.6 L212.1 984.3 L213.5 993.8 L213.2 1000.0 L208.5 992.9 L201.6 987.5 L193.4 983.8 L185.3 981.8 L185.0 988.7 L182.6 991.2 L179.1 990.3 L175.3 987.1 L175.1 984.6 L176.4 977.3 L170.7 967.7 L170.3 965.1 L170.7 959.6 L170.7 948.4 L171.3 945.1 L173.8 941.5 L174.4 938.3 L153.9 884.6 L152.2 881.6 L146.5 874.5 L142.0 864.3 L140.0 861.3 L131.6 854.6 L128.2 852.7 L126.0 851.5 L125.0 847.6 L119.8 843.3 L109.5 838.3 L104.9 835.0 L99.9 830.7 L97.6 829.2 L94.6 827.9 L91.1 828.7 L75.4 818.2 L63.0 800.3 L76.1 816.3 L74.6 808.7 L72.4 804.5 L70.6 801.2 L65.2 794.9 L55.9 786.3 L52.3 781.9 L50.6 777.0 L52.9 772.2 L54.0 767.9 L52.5 761.9 L49.7 756.0 L44.7 748.1 L39.9 737.5 L38.9 732.9 L39.0 729.8 L40.5 726.1 L40.9 723.6 L39.0 721.3 L37.0 717.5 L34.1 712.5 L31.1 696.3 L30.1 689.8 L28.3 686.1 L24.3 682.0 L29.2 678.5 L31.9 672.2 L30.8 666.8 L24.3 665.9 L21.9 671.3 L20.1 674.1 L16.7 673.9 L15.3 671.6 L15.9 664.4 L15.0 661.8 L10.8 660.0 L8.5 662.1 L6.6 665.1 L3.8 665.9 L0.8 663.3 L0.0 659.7 L0.7 656.1 L1.9 653.7 L4.9 652.2 L8.7 651.6 L11.9 650.6 L13.0 647.5 L1.9 643.5 L10.0 641.4 L9.2 638.7 L4.8 634.9 L1.9 631.5 L2.6 627.4 L5.2 625.9 L8.0 625.0 L9.3 622.4 L8.5 618.3 L7.1 615.0 L8.1 611.9 L9.5 608.1 L11.8 605.4 L11.8 600.7 L15.3 591.4 L19.6 589.0 L15.7 586.4 L17.3 582.2 L21.3 581.9 L24.7 580.4 L25.3 577.7 L23.0 579.3 L18.5 578.7 L18.5 575.3 L21.0 569.5 L24.8 569.2 L30.4 569.3 L26.6 558.5 L22.3 550.2 L24.3 546.4 L21.1 542.9 L23.3 538.9 L24.3 536.3 L28.4 530.9 L19.6 531.5 L19.5 522.5 L24.2 517.2 L23.9 500.2 L24.7 487.6 L27.5 477.5 L32.0 469.6 L33.3 459.3 L35.7 450.2 L37.0 447.1 L43.4 438.7 L44.4 436.0 L50.9 430.0 L52.6 426.9 L54.2 419.6 L55.5 416.5 L62.8 409.5 L64.9 406.6 L67.7 398.6 L71.9 390.7 L77.8 374.1 L80.6 369.3 L83.7 366.2 L86.3 364.5 L90.1 361.9 L90.8 358.9 L92.0 356.1 L97.3 351.9 L98.5 348.8 L99.1 338.4 L100.0 335.6 L102.8 332.9 L114.4 319.4 L115.8 315.2 L119.3 312.4 L121.5 305.8 L124.3 293.2 L133.9 276.7 L136.8 266.5 L140.2 260.9 L153.9 245.8 L161.4 237.5 L163.3 233.4 L164.2 226.6 L166.5 220.9 L172.6 210.3 L174.2 203.9 L175.8 201.1 L182.8 199.1 L184.7 196.9 L185.9 194.2 L187.3 191.7 L191.6 187.2 L196.3 183.8 L202.1 182.3 L209.5 183.7 L208.5 178.1 L211.3 174.3 L215.1 170.5 L217.0 164.6 L221.5 160.9 L223.1 155.3 L228.8 143.7 L231.0 140.7 L231.7 137.4 L230.0 133.2 L231.5 130.2 L233.3 128.3 L234.9 125.9 L235.5 122.0 L236.3 119.0 L238.5 116.1 L241.2 113.9 L243.8 113.0 L244.3 108.8 L246.6 102.6 L248.7 99.2 L257.9 84.8 L265.0 76.3 L272.4 70.1 L291.4 63.9 L295.8 61.2 L299.6 57.9 L304.2 55.4 L313.4 52.1 L334.1 48.4 L345.7 46.3 L350.6 44.4 L357.0 39.2 L361.2 37.9 L364.3 37.8 L367.9 39.0 L369.8 41.7 L371.1 44.5 L376.3 44.6 L372.6 38.8 L366.6 32.9 L363.4 30.9 L364.3 28.2 L368.2 25.7 L371.1 19.5 L374.4 13.6 L381.2 7.5 L391.0 2.5 L402.4 0.0 L413.5 1.3 L418.1 4.7 L428.4 19.1 L432.1 26.7 L436.1 25.4 L439.3 25.1 L441.4 26.6 L439.3 29.7 L440.5 33.2 L444.3 35.9 L446.8 38.6 L450.8 40.0 L497.9 51.3 L501.2 53.4 L499.6 57.2 L499.1 60.2 L499.8 65.4 L502.3 74.3 L505.0 78.5 L514.4 78.3 L518.1 78.7 L522.5 79.9 L526.3 81.8 L528.4 84.4 L507.1 94.8 L501.4 99.7 Z" fill="rgba(0,0,0,.30)" stroke="none"/>
-  </svg>
-  <svg class="bg-tw" viewBox="0 0 528.4 1000" preserveAspectRatio="xMidYMid meet" focusable="false">
-    <defs>
-      <linearGradient id="twFill" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%"   stop-color="#00a05a" stop-opacity=".26"/>
-        <stop offset="42%"  stop-color="#00a05a" stop-opacity=".22"/>
-        <stop offset="100%" stop-color="#00a05a" stop-opacity=".14"/>
-      </linearGradient>
-    </defs>
-    <!-- Same island outline the quizzes draw their maps on (projects/*/data.json). -->
-    <path d="M501.4 99.7 L482.2 122.9 L479.2 127.9 L476.7 134.7 L475.2 142.5 L474.6 150.3 L474.9 157.9 L478.3 173.7 L478.1 177.8 L476.6 181.8 L476.9 190.1 L480.4 196.5 L487.1 200.6 L494.9 202.0 L491.6 203.5 L488.4 203.9 L485.8 204.7 L486.5 211.2 L487.9 217.8 L487.1 223.6 L480.9 227.1 L480.5 229.6 L481.3 232.6 L483.0 235.4 L483.6 238.3 L481.0 240.7 L474.6 244.4 L467.4 252.7 L467.1 255.9 L467.6 263.0 L466.4 265.8 L465.1 268.1 L464.3 271.4 L463.7 277.9 L462.1 280.9 L462.7 284.0 L464.5 286.5 L465.4 289.2 L464.0 291.6 L458.0 297.4 L451.5 306.3 L446.8 310.1 L446.0 314.3 L438.3 321.0 L435.7 323.5 L432.8 329.7 L429.9 342.2 L422.2 353.3 L420.7 357.8 L420.9 362.7 L422.7 368.1 L424.3 370.3 L426.5 372.8 L426.6 376.1 L425.5 379.9 L421.7 385.7 L420.9 389.3 L420.5 395.9 L417.2 412.6 L410.7 430.2 L402.4 471.4 L397.5 481.5 L386.1 547.5 L381.4 574.8 L379.1 579.8 L371.8 589.5 L369.1 594.6 L367.0 600.9 L365.5 612.7 L365.6 623.2 L364.6 633.2 L359.6 643.5 L357.5 645.7 L352.5 649.3 L350.4 651.6 L349.3 653.9 L347.6 659.9 L342.6 668.6 L339.6 682.2 L337.4 688.2 L326.8 703.6 L325.5 706.4 L311.2 718.6 L307.8 722.5 L307.4 725.3 L308.0 731.8 L307.8 734.7 L306.6 738.0 L304.4 741.6 L299.5 747.9 L294.6 752.5 L278.1 763.7 L266.9 776.0 L264.2 777.4 L262.0 780.3 L256.7 794.2 L254.0 799.4 L245.7 809.9 L242.4 816.1 L240.4 828.8 L235.5 846.3 L225.7 863.6 L224.3 869.5 L222.5 886.3 L222.8 901.5 L223.7 955.3 L222.1 962.9 L219.5 969.2 L216.0 971.7 L211.9 975.6 L212.1 984.3 L213.5 993.8 L213.2 1000.0 L208.5 992.9 L201.6 987.5 L193.4 983.8 L185.3 981.8 L185.0 988.7 L182.6 991.2 L179.1 990.3 L175.3 987.1 L175.1 984.6 L176.4 977.3 L170.7 967.7 L170.3 965.1 L170.7 959.6 L170.7 948.4 L171.3 945.1 L173.8 941.5 L174.4 938.3 L153.9 884.6 L152.2 881.6 L146.5 874.5 L142.0 864.3 L140.0 861.3 L131.6 854.6 L128.2 852.7 L126.0 851.5 L125.0 847.6 L119.8 843.3 L109.5 838.3 L104.9 835.0 L99.9 830.7 L97.6 829.2 L94.6 827.9 L91.1 828.7 L75.4 818.2 L63.0 800.3 L76.1 816.3 L74.6 808.7 L72.4 804.5 L70.6 801.2 L65.2 794.9 L55.9 786.3 L52.3 781.9 L50.6 777.0 L52.9 772.2 L54.0 767.9 L52.5 761.9 L49.7 756.0 L44.7 748.1 L39.9 737.5 L38.9 732.9 L39.0 729.8 L40.5 726.1 L40.9 723.6 L39.0 721.3 L37.0 717.5 L34.1 712.5 L31.1 696.3 L30.1 689.8 L28.3 686.1 L24.3 682.0 L29.2 678.5 L31.9 672.2 L30.8 666.8 L24.3 665.9 L21.9 671.3 L20.1 674.1 L16.7 673.9 L15.3 671.6 L15.9 664.4 L15.0 661.8 L10.8 660.0 L8.5 662.1 L6.6 665.1 L3.8 665.9 L0.8 663.3 L0.0 659.7 L0.7 656.1 L1.9 653.7 L4.9 652.2 L8.7 651.6 L11.9 650.6 L13.0 647.5 L1.9 643.5 L10.0 641.4 L9.2 638.7 L4.8 634.9 L1.9 631.5 L2.6 627.4 L5.2 625.9 L8.0 625.0 L9.3 622.4 L8.5 618.3 L7.1 615.0 L8.1 611.9 L9.5 608.1 L11.8 605.4 L11.8 600.7 L15.3 591.4 L19.6 589.0 L15.7 586.4 L17.3 582.2 L21.3 581.9 L24.7 580.4 L25.3 577.7 L23.0 579.3 L18.5 578.7 L18.5 575.3 L21.0 569.5 L24.8 569.2 L30.4 569.3 L26.6 558.5 L22.3 550.2 L24.3 546.4 L21.1 542.9 L23.3 538.9 L24.3 536.3 L28.4 530.9 L19.6 531.5 L19.5 522.5 L24.2 517.2 L23.9 500.2 L24.7 487.6 L27.5 477.5 L32.0 469.6 L33.3 459.3 L35.7 450.2 L37.0 447.1 L43.4 438.7 L44.4 436.0 L50.9 430.0 L52.6 426.9 L54.2 419.6 L55.5 416.5 L62.8 409.5 L64.9 406.6 L67.7 398.6 L71.9 390.7 L77.8 374.1 L80.6 369.3 L83.7 366.2 L86.3 364.5 L90.1 361.9 L90.8 358.9 L92.0 356.1 L97.3 351.9 L98.5 348.8 L99.1 338.4 L100.0 335.6 L102.8 332.9 L114.4 319.4 L115.8 315.2 L119.3 312.4 L121.5 305.8 L124.3 293.2 L133.9 276.7 L136.8 266.5 L140.2 260.9 L153.9 245.8 L161.4 237.5 L163.3 233.4 L164.2 226.6 L166.5 220.9 L172.6 210.3 L174.2 203.9 L175.8 201.1 L182.8 199.1 L184.7 196.9 L185.9 194.2 L187.3 191.7 L191.6 187.2 L196.3 183.8 L202.1 182.3 L209.5 183.7 L208.5 178.1 L211.3 174.3 L215.1 170.5 L217.0 164.6 L221.5 160.9 L223.1 155.3 L228.8 143.7 L231.0 140.7 L231.7 137.4 L230.0 133.2 L231.5 130.2 L233.3 128.3 L234.9 125.9 L235.5 122.0 L236.3 119.0 L238.5 116.1 L241.2 113.9 L243.8 113.0 L244.3 108.8 L246.6 102.6 L248.7 99.2 L257.9 84.8 L265.0 76.3 L272.4 70.1 L291.4 63.9 L295.8 61.2 L299.6 57.9 L304.2 55.4 L313.4 52.1 L334.1 48.4 L345.7 46.3 L350.6 44.4 L357.0 39.2 L361.2 37.9 L364.3 37.8 L367.9 39.0 L369.8 41.7 L371.1 44.5 L376.3 44.6 L372.6 38.8 L366.6 32.9 L363.4 30.9 L364.3 28.2 L368.2 25.7 L371.1 19.5 L374.4 13.6 L381.2 7.5 L391.0 2.5 L402.4 0.0 L413.5 1.3 L418.1 4.7 L428.4 19.1 L432.1 26.7 L436.1 25.4 L439.3 25.1 L441.4 26.6 L439.3 29.7 L440.5 33.2 L444.3 35.9 L446.8 38.6 L450.8 40.0 L497.9 51.3 L501.2 53.4 L499.6 57.2 L499.1 60.2 L499.8 65.4 L502.3 74.3 L505.0 78.5 L514.4 78.3 L518.1 78.7 L522.5 79.9 L526.3 81.8 L528.4 84.4 L507.1 94.8 L501.4 99.7 Z" fill="url(#twFill)" stroke="rgba(255,255,255,.20)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-  </svg>
-</div>
-
-<header class="hero">
-<h1 style="display: flex; align-items: center; justify-content: center; gap: 10px;">
-    <img src="/projects/img/logo.png" alt="台灣大挑戰" width="64" height="64" onerror="this.remove()"/>
-    <span>台灣大挑戰</span>
-</h1>
-<p>你對台灣多了解？馬上開始挑戰</p>
+<body id="top">
+<header>
+  <a class="brand" href="#top"><img src="img/logo.png" width="42" height="42" alt="">台灣大挑戰</a>
+  <nav aria-label="主選單"><a href="#collection">所有挑戰</a><a href="#about">關於我</a><a href="https://buymeacoffee.com/jppro.tw" target="_blank" rel="nofollow noopener">支持我</a></nav>
 </header>
-
-<main id="rows"></main>
-
+<main>
+  <section class="hero">
+    <div>
+      <span class="english" lang="en">TAIWAN CHALLENGE</span>
+      <h1>台灣大挑戰</h1>
+      <p>什麼都可以挑戰</p>
+      <div class="actions">
+        <a href="#collection">探索所有挑戰 ↓</a>
+        <button type="button" id="random"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><g transform="rotate(12 10 10)"><rect x="2" y="2" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="6" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="14" cy="14" r="1.7"/></g></svg>隨機玩一個</button>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="heading"><h2>人氣挑戰</h2><span class="english" lang="en">MOST PLAYED</span></div>
+    <div class="featured"></div>
+  </section>
+  <section id="collection">
+    <div class="heading"><h2>所有挑戰</h2><span class="english" lang="en">ALL GAMES</span></div>
+    <div class="filters" role="group" aria-label="挑戰分類"></div>
+    <div class="gallery" aria-live="polite">
+      <a class="game-row" href="/projects/metro/" data-tags="捷運" data-featured="一百多個捷運站，你記得幾個？">
+        <h3>雙北捷運</h3>
+        <p>紅橘藍綠棕加環狀線，一百多站你記得幾個？</p>
+        <span class="go">開始挑戰</span>
+      </a>
+      <a class="game-row" href="/projects/khh_metro/" data-tags="捷運">
+        <h3>高雄捷運</h3>
+        <p>紅線、橘線，再加上環狀輕軌一圈。</p>
+        <span class="go">開始挑戰</span>
+      </a>
+      <a class="game-row" href="/projects/taipei-cities/" data-tags="地理" data-featured="368 個鄉鎮市區，你能答對多少？可自己選縣市">
+        <h3>全台 368 行政區<span class="badge">NEW</span></h3>
+        <p>全台 368 行政區大挑戰，你記得有哪些嗎？可單選縣市</p>
+        <span class="go">開始挑戰</span>
+      </a>
+      <a class="game-row" href="/projects/freeway/" data-tags="國道">
+        <h3>國道一號</h3>
+        <p>中山高速公路，交流道、系統、服務區。</p>
+        <span class="go">開始挑戰</span>
+      </a>
+      <a class="game-row" href="/projects/freeway3/" data-tags="國道">
+        <h3>國道三號</h3>
+        <p>福爾摩沙高速公路，交流道、系統、服務區。</p>
+        <span class="go">開始挑戰</span>
+      </a>
+      <a class="game-row" href="/projects/tra/" data-tags="鐵路">
+        <h3>台鐵西部幹線</h3>
+        <p>山線海線一百多個站，基隆到屏東。</p>
+        <span class="go">開始挑戰</span>
+      </a>
+      <a class="game-row" href="/projects/tra-east/" data-tags="鐵路">
+        <h3>台鐵東部幹線</h3>
+        <p>宜蘭、花東縱谷、南迴，一路到屏東。</p>
+        <span class="go">開始挑戰</span>
+      </a>
+      <a class="game-row" href="/projects/north-vs-south/" data-tags="每日">
+        <h3>戰南北<span class="badge">NEW</span></h3>
+        <p>縣市統計指標大挑戰，哪個縣市有比較多隻豬？</p>
+        <span class="go">開始挑戰</span>
+      </a>
+      <a class="game-row" href="/projects/taiwan-grid/" data-tags="每日">
+        <h3>台灣九宮格</h3>
+        <p>3×3 九宮格，在台灣有名的人，你認識多少個？</p>
+        <span class="go">開始挑戰</span>
+      </a>
+      <a class="game-row" href="/projects/who-is-older/" data-tags="每日">
+        <h3>博愛座大挑戰</h3>
+        <p>一次兩個名人，誰才能坐博愛座？猜猜誰比較老。</p>
+        <span class="go">開始挑戰</span>
+      </a>
+      <a class="game-row" href="/projects/slide-and-guess/" data-tags="每日">
+        <h3>台挑估估王<span class="badge">NEW</span></h3>
+        <p>估估台灣的數據，雲林縣有幾隻豬？台北市有幾台垃圾車？</p>
+        <span class="go">開始挑戰</span>
+      </a>
+      <!-- Uncomment when the postal-code challenges launch.
+      <a class="game-row" href="/projects/taiwan-post-code-daily/" data-tags="每日">
+        <h3>每日郵遞區號<span class="badge">NEW</span></h3>
+        <p>每天 7 題，看郵遞區號在地圖上點出鄉鎮市區。</p>
+        <span class="go">開始挑戰</span>
+      </a>
+      <a class="game-row" href="/projects/taiwan-post-code/" data-tags="每日">
+        <h3>郵遞區號大挑戰<span class="badge">NEW</span></h3>
+        <p>看到三碼郵遞區號，打出是哪個鄉鎮市區，計時挑戰。</p>
+        <span class="go">開始挑戰</span>
+      </a>
+      -->
+      <a class="game-row" href="/projects/japan-prefectures/" data-tags="日本">
+        <h3>日本都道府縣<span class="badge">NEW</span></h3>
+        <p>從北海道到沖繩，你記得幾個都道府縣？</p>
+        <span class="go">開始挑戰</span>
+      </a>
+      <a class="game-row" href="https://apps.apple.com/ph/app/id6774146443" data-tags="App 日本" target="_blank" rel="nofollow noopener">
+        <h3>日本車牌制霸 App</h3>
+        <p>蒐集日本各地車牌的 iOS App。</p>
+        <span class="go">App Store</span>
+      </a>
+      <a class="game-row" href="/projects/draw-taiwan/" data-tags="問號">
+        <h3>畫台灣<span class="badge">NEW</span></h3>
+        <p>一筆畫出台灣或縣市的輪廓，看看能拿幾分。</p>
+        <span class="go">開始挑戰</span>
+      </a>
+      <a class="game-row" href="/projects/taiwan-typhoon/" data-tags="問號">
+        <h3>颱置遠</h3>
+        <p>你是台灣，在太平洋上閃躲颱風，看你能撐多久。</p>
+        <span class="go">開始挑戰</span>
+      </a>
+    </div>
+    <a class="back-top" href="#top">回到頂端 ↑</a>
+  </section>
+  <section class="about" id="about">
+    <span class="english" lang="en">ABOUT ME</span>
+    <h2>關於我</h2>
+    <div class="about-columns">
+      <div>
+        <p>嗨，我是 CCH。希望你玩得開心！<br>已努力更新，祝大家新年快樂。<br>有餘力的話歡迎贊助咖啡，保持無廣告！</p>
+        <a href="https://www.threads.com/@jppro.tw" target="_blank" rel="nofollow noopener">台挑 Threads</a>
+        <a href="https://buymeacoffee.com/jppro.tw" target="_blank" rel="nofollow noopener">請我喝杯咖啡</a>
+      </div>
+      <section class="more-about">
+        <h2>更多關於我</h2>
+        <p>你知道太多了...</p>
+        <a href="/">我的廢文專區</a>
+        <a href="/research/">詳細版關於我</a>
+      </section>
+    </div>
+  </section>
+</main>
 <footer>
-  純屬好玩，資料都是我手動整理，難免有誤，歡迎至 <a href="https://www.threads.com/@jppro.tw" target="_blank" rel="nofollow noopener">Threads</a> 回報。
-  <br>有餘力的話，歡迎點<a href="https://buymeacoffee.com/jppro.tw" target="_blank" rel="nofollow noopener">這裡</a>贊助我，讓我可以做更多無廣告的挑戰
+  <div>
+    <p><strong>聲明 Statement</strong>　資料都是我/AI整理，難免有誤，歡迎至 <a href="https://www.threads.com/@jppro.tw" target="_blank" rel="nofollow noopener">Threads</a> 回報。</p>
+    <p id="privacy"><strong>隱私 Privacy</strong>　遊戲存檔和個人紀錄皆只保存在你的瀏覽器，不會跨裝置同步。清除網站資料時，這些紀錄也會一併刪除。本站有使用 Google Analytics 統計網站流量和遊戲使用情形，包含部分挑戰的分數、遊玩時間等資訊。</p>
+  </div>
+  <a href="#top">回到頂端 ↑</a>
 </footer>
-
 <script>
-const ROWS = [
-  { title:'捷運挑戰', color:'var(--blue)', games:[
-    { title:'雙北捷運',   teaser:'紅橘藍綠棕加環狀線，一百多站你記得幾個？', path:'/projects/metro/',      glyph:'🚇' },
-    { title:'高雄捷運',   teaser:'紅線、橘線，再加上環狀輕軌一圈。',         path:'/projects/khh_metro/',  glyph:'🚈' },
-  ]},
-  { title:'地理挑戰', color:'var(--red)', games:[
-    { title:'全台 368 行政區', teaser:'全台 368 行政區大挑戰，你記得有哪些嗎？可單選縣市', path:'/projects/taipei-cities/', glyph:'🗺️', badge:'NEW' },
-  ]},
-  { title:'國道挑戰', color:'var(--green)', games:[
-    { title:'國道一號',   teaser:'中山高速公路，交流道、系統、服務區。',   path:'/projects/freeway/',    glyph:'🛣️'},
-    { title:'國道三號',   teaser:'福爾摩沙高速公路，交流道、系統、服務區。',           path:'/projects/freeway3/',   glyph:'🛣️'},
-  ]},
-  { title:'鐵路挑戰', color:'var(--yellow)', games:[
-    { title:'台鐵西部幹線', teaser:'山線海線一百多個站，基隆到屏東。',     path:'/projects/tra/',        glyph:'🚆' },
-    { title:'台鐵東部幹線', teaser:'宜蘭、花東縱谷、南迴，一路到屏東。',     path:'/projects/tra-east/',   glyph:'🚆' },
-  ]},
-  { title:'每日挑戰', color:'var(--red)', games:[
-  { title:'戰南北',     teaser:'縣市統計指標大挑戰，哪個縣市有比較多隻豬？',   path:'/projects/north-vs-south/', glyph:'⚔️', badge:'NEW' },
-  { title:'台灣九宮格', teaser:'3×3 九宮格，在台灣有名的人，你認識多少個？', path:'/projects/taiwan-grid/', glyph:'📍' },
-  { title:'博愛座大挑戰',     teaser:'一次兩個名人，誰才能坐博愛座？猜猜誰比較老。',   path:'/projects/who-is-older/', glyph:'👵' },
-  { title:'台挑估估王', teaser:'估估台灣的數據，雲林縣有幾隻豬？台北市有幾台垃圾車？', path:'/projects/slide-and-guess/', glyph:'🎯', badge:'NEW' },
-  ]},
-  { title:'日本挑戰', color:'var(--green)', games:[
-  { title:'日本都道府縣', teaser:'從北海道到沖繩，你記得幾個都道府縣？', path:'/projects/japan-prefectures/', glyph:'🇯🇵', badge:'NEW' },
-  { title:'日本車牌制霸 App', teaser:'蒐集日本各地車牌的 iOS App。',          path:'https://apps.apple.com/ph/app/id6774146443', glyph:'🇯🇵', external:true },
-  ]},
-  { title:'問號挑戰', color:'var(--blue)', games:[
-    { title:'畫台灣', teaser:'一筆畫出台灣或縣市的輪廓，看看能拿幾分。', path:'/projects/draw-taiwan/', glyph:'✏️', badge:'NEW' },
-    { title:'颱置遠', teaser:'你是台灣，在太平洋上閃躲颱風，看你能撐多久。', path:'/projects/taiwan-typhoon/', glyph:'🌀', badge:'NEW' },
-  ]}
-];
+const games = [...document.querySelectorAll('.gallery .game-row')];
+const playable = games.filter(game => game.origin === location.origin);
+const filters = document.querySelector('.filters');
+const featured = document.querySelector('.featured');
+const tags = new Set();
 
-const attrs = g => g.external ? ' target="_blank" rel="nofollow noopener"' : '';
+games.forEach((game, index) => {
+  for (const tag of game.dataset.tags.split(' ')) tags.add(tag);
 
-document.getElementById('rows').innerHTML = ROWS.map(row => `
-  <section class="row" style="--rc:${row.color}">
-    <div class="row-head">
-      <span class="bar"></span>
-      <h2>${row.title}</h2>
-    </div>
-    <div class="cards">
-      ${row.games.map(g => `
-        <a class="card" href="${g.path}"${attrs(g)}>
-          <span class="glyph" aria-hidden="true">${g.glyph}</span>
-          ${g.badge ? `<span class="badge">${g.badge}</span>` : ''}
-          <h3>${g.title}</h3>
-          <p>${g.teaser}</p>
-          <span class="go">${g.external ? 'App Store →' : '開始挑戰 →'}</span>
-        </a>`).join('')}
-    </div>
-  </section>`).join('');
+  if (game.dataset.featured) {
+    const highlight = game.cloneNode(true);
+    highlight.querySelector('.badge')?.remove();
+    highlight.querySelector('p').textContent = game.dataset.featured;
+    featured.append(highlight);
+  }
+
+  const number = document.createElement('span');
+  number.className = 'number';
+  number.textContent = 'No. ' + String(index + 1).padStart(2, '0');
+  game.prepend(number);
+});
+
+function showCategory(selected, visible) {
+  for (const button of filters.children) {
+    button.setAttribute('aria-pressed', String(button === selected));
+  }
+  for (const game of games) game.hidden = !visible.includes(game);
+}
+
+const latest = games.filter(game => game.querySelector('.badge'));
+const categories = [{ title: '全部', games }];
+for (const title of tags) {
+  categories.push({ title, games: games.filter(game => game.dataset.tags.split(' ').includes(title)) });
+}
+if (latest.length) categories.unshift({ title: '最新', games: latest });
+
+for (const category of categories) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = category.title;
+  button.addEventListener('click', () => showCategory(button, category.games));
+  filters.append(button);
+}
+showCategory(filters.firstElementChild, categories[0].games);
+document.querySelector('#random').addEventListener('click', () => {
+  location.assign(playable[Math.floor(Math.random() * playable.length)].href);
+});
 </script>
-
 </body>
 </html>
