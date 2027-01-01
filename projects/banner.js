@@ -1,3 +1,5 @@
+import './link-tracking.js';
+
 // Keep game-specific header, link and typography rules outside the banner.
 customElements.define('game-banner', class extends HTMLElement {
   constructor() {
