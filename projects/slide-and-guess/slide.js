@@ -130,6 +130,7 @@ export async function mountSlide(cfg) {
   /* ---------- shell (built once) ---------- */
 
   document.body.innerHTML = `
+<game-banner></game-banner>
 <div class="topbar">
   <div class="brand">
     <h1><a href="./" id="homeLink">${esc(cfg.shareTitle)} </a><span id="pno">#001</span></h1>

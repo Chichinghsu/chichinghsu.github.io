@@ -105,7 +105,7 @@ export function populateSwitcher($, cfg) {
   if (cfg.links) {
     const switcher = document.getElementById('switcher');
     if (switcher) {
-      switcher.innerHTML = (cfg.links || [])
+      switcher.innerHTML = (cfg.links || []).filter(l => l.href !== '/projects/')
         .map(l => `<a href="${l.href}">${esc(l.text)}</a>`).join('');
     }
   }

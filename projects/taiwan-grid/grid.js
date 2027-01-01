@@ -197,6 +197,7 @@ export async function mountGrid(cfg) {
   /* ---------- shell (built once) ---------- */
 
   document.body.innerHTML = `
+<game-banner></game-banner>
 <div class="topbar">
   <div class="brand">
     <h1><a href="./" id="homeLink">台灣九宮格 </a><span id="pno">#000</span></h1>
@@ -298,7 +299,7 @@ export async function mountGrid(cfg) {
   const grid = $('grid'), fb = $('fb'), sheet = $('sheet'), sheetBd = $('sheetBd'),
         qInput = $('q'), sugg = $('sugg'), overlay = $('overlay');
 
-  $('switcher').innerHTML = (cfg.links || [])
+  $('switcher').innerHTML = (cfg.links || []).filter(l => l.href !== '/projects/')
     .map(l => `<a href="${l.href}">${esc(l.text)}</a>`).join('');
   $('otGames').innerHTML = (cfg.links || [])
     .map(l => `<a class="gamecard" href="${l.href}">${esc(l.text)}</a>`).join('');

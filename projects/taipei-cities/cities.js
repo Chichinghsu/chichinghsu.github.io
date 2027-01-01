@@ -38,6 +38,8 @@ function showPicker(cfg, DATA, onStart) {
   const allCount = DATA.districts.length;
 
   document.body.innerHTML = `
+<game-banner></game-banner>
+<div class="picker-area">
 <div class="overlay show">
   <div class="report pick-card">
     <h2>${cfg.shareTitle}</h2>
@@ -105,6 +107,7 @@ function showPicker(cfg, DATA, onStart) {
     </div>
     <div class="rp-actions"><button id="otherDone" class="primary">開始挑戰</button></div>
   </div>
+</div>
 </div>`;
 
   const modePicker = document.querySelector('.mode-picker');
@@ -245,12 +248,12 @@ function buildLayout(cfg, label, hard) {
   const related = GAMES.find(game => game.id === cfg.relatedGame);
   document.body.classList.toggle('hard', hard);
   document.body.innerHTML = `
+<game-banner></game-banner>
 <div class="topbar">
   <div class="brand">
     <h1>${label}${cfg.heading}${mode ? `<span class="heading-mode">（${mode}）</span>` : ''}</h1>
     <div class="switcher" id="switcher">更多挑戰：
       ${related ? `<a data-related="header" href="${related.path}" target="_blank" rel="noopener">${related.title} →</a>` : ''}
-      <a href="https://cchsu.tw/projects/" target="_blank" rel="nofollow noopener">看所有挑戰 →</a>
       <a href="https://apps.apple.com/ph/app/id6774146443" target="_blank" rel="nofollow noopener">日本車牌制霸 App (iOS) →</a>
     </div>
   </div>
@@ -1002,5 +1005,5 @@ function run(cfg, DATA, cities, label, hard) {
   } else {
     updateStats();
   }
-  if (!cfg.singleMode || matchMedia('(pointer:fine)').matches) input.focus();
+  if (!cfg.singleMode || matchMedia('(pointer:fine)').matches) input.focus({ preventScroll: true });
 }

@@ -30,6 +30,8 @@
 
 /* Pre-game city picker. Sits in a .overlay > .report card from quiz.css, so
    only the checklist itself needs styling here. */
+.picker-area{ position:relative; flex:1; }
+.picker-area > .overlay{ position:absolute; }
 .pick-card{ max-width:420px; }
 .pick-list{
   display:flex;

@@ -64,7 +64,6 @@ export async function mountTyphoonEscape(root, cfg = {}) {
   let st = null;
   // ---------------------------------------------------------------- DOM
   root.innerHTML = `
-    <div class="nav"><a href="/projects/">← 所有挑戰</a></div>
     <div class="stage"><div class="hud"><span id="te-time">第 0 天 0 時</span><span id="te-cnt">現有 0 颱風</span></div><canvas id="te-cv"></canvas><div class="joy" id="te-joy"><div class="knob"></div></div><div class="ov" id="te-ov"></div></div>`;
   const stage = root.querySelector('.stage');
   const cv = root.querySelector('#te-cv'), ctx = cv.getContext('2d');
@@ -77,7 +76,8 @@ export async function mountTyphoonEscape(root, cfg = {}) {
   };
   // 依螢幕決定視窗：盡量把可用高度用滿，寬高比落在 0.5–0.6（直式）
   function fit() {
-    const availW = Math.min(root.clientWidth || innerWidth, 1100);
+    const style = getComputedStyle(root);
+    const availW = root.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     const top = stage.getBoundingClientRect().top + scrollY;
     const availH = Math.max(420, innerHeight - top - 8);
     const aspect = clamp(availW / availH, 0.5, 0.6);

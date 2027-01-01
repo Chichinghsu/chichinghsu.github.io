@@ -291,7 +291,6 @@ export async function mountDraw(root, { shareUrl }) {
 
   function showMenu() {
     root.innerHTML = '';
-    root.append(el('div', 'nav', '<a href="/projects/">← 所有挑戰</a>'));
     root.append(el('h1', null, '✏️ 台灣大挑戰：畫台灣'));
     root.append(el('p', 'sub', '<b>一筆畫</b>畫出輪廓，不能中途放開，放開手指就會算分。'));
     const [tw, ...rest] = regions.slice(0, -1);

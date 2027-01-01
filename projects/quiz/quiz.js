@@ -113,6 +113,7 @@ function declutter(stations, minSep, spring = 0.04, iterations = 260){
 // ---------------------------------------------------------------------- DOM
 function buildLayout(cfg){
   document.body.innerHTML = `
+<game-banner transparent></game-banner>
 <div class="topbar">
   <div class="brand">
     <h1>${cfg.heading}</h1>
@@ -251,7 +252,7 @@ function buildLayout(cfg){
     document.documentElement.style.setProperty('--lbl-en', cfg.label.en+'px');
   }
   document.getElementById('switcher').innerHTML = '更多挑戰：' + GAMES
-    .filter(g=>g.id!==cfg.id)
+    .filter(g=>g.id!==cfg.id && g.id!=='homepage')
     .map(g=>`<a href="${g.path}">${g.title} →</a>`)
     .join('') + '<a href="https://apps.apple.com/ph/app/id6774146443" target="_blank" rel="nofollow noopener">日本車牌制霸 App (iOS) →</a>';
 }
@@ -759,5 +760,5 @@ function run(cfg, DATA){
   document.getElementById('zoomReset').addEventListener('click', ()=>{ vb = {x:0, y:0, w:W, h:H}; applyVB(); });
 
   updateStats();
-  input.focus();
+  input.focus({ preventScroll: true });
 }

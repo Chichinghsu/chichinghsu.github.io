@@ -169,6 +169,7 @@ export async function mountOlder(cfg) {
   /* ---------- shell (built once) ---------- */
 
   document.body.innerHTML = `
+<game-banner></game-banner>
 <div class="topbar">
   <div class="brand">
     <h1><a href="./" id="homeLink">博愛座大挑戰 </a><span id="pno">#000</span></h1>
@@ -278,7 +279,7 @@ export async function mountOlder(cfg) {
   $('hintR').textContent = CLICK_ONLY ? '' : '';
   if (CLICK_ONLY) arena.style.touchAction = 'auto';
 
-  $('switcher').innerHTML = (cfg.links || [])
+  $('switcher').innerHTML = (cfg.links || []).filter(l => l.href !== '/projects/')
     .map(l => `<a href="${l.href}">${esc(l.text)}</a>`).join('');
   $('otGames').innerHTML = (cfg.links || [])
     .map(l => `<a class="gamecard" href="${l.href}">${esc(l.text)}</a>`).join('');

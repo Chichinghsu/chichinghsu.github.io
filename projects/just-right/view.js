@@ -6,9 +6,10 @@ export function renderPage(config) {
   const source = esc(config.source);
   const picks = config.picks;
   document.body.innerHTML = `
+<game-banner></game-banner>
 <header>
   <h1><a href="./">${title}</a> <span id="number"></span></h1>
-  <nav id="switcher" aria-label="其他挑戰"><a href="/projects/">所有挑戰 →</a></nav>
+  <nav id="switcher" aria-label="其他挑戰"></nav>
 </header>
 <main>
   <div id="loading" role="status">載入中…</div>
